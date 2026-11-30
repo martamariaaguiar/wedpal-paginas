@@ -763,13 +763,53 @@
 <div class="pv-video mudo" id="pv-video">
 <video id="pv-v" preload="metadata" muted playsinline></video>
 <script>
-/* Telemovel: versao 4:5 (ao alto), feita para o ecra do telemovel. Computador: horizontal. */
+/* Fonte do video (30/11/2026). Vem do Bunny Stream (biblioteca 826727), que guarda o
+   original e manda a cada pessoa a qualidade que a internet dela aguenta.
+   Telemovel (ate 640 px): versao 4:5, ao alto. Computador: horizontal.
+   Le-se com o hls.js (js/hls.min.js, so e carregado quando o video vai tocar), que
+   comeca logo numa qualidade boa; onde nao funcionar, usa o leitor do proprio browser.
+   Se o Bunny falhar, usa os mp4 guardados neste projecto (video/). */
 (function () {
   var v = document.getElementById('pv-v');
   var tel = window.matchMedia && matchMedia('(max-width: 640px)').matches;
+  var HLS = 'https://vz-f553cada-192.b-cdn.net/' + (tel ? '89bba4c3-ded9-49e1-b877-24d9dbf937d9' : '85737c92-6434-4374-9109-63289d0bbe26') + '/playlist.m3u8';
+  var MP4 = tel ? '/video/marta-4x5.mp4?v=2' : '/video/marta.mp4?v=3';
   v.poster = tel ? '/video/marta-4x5-capa.jpg' : '/video/marta-capa.jpg';
-  v.src = tel ? '/video/marta-4x5.mp4?v=2' : '/video/marta.mp4?v=3';
   if (tel) { document.getElementById('pv-video').parentNode.classList.add('ao-alto'); }
+  function mp4(motivo) {
+    console.error('[WedPal] O video do Bunny falhou, uso o mp4 da pagina:', motivo);
+    var t = v.currentTime || 0, tocava = !v.paused || window.pvQuerTocar;
+    v.src = MP4;
+    v.addEventListener('loadedmetadata', function () {
+      try { v.currentTime = t; } catch (e) {}
+      if (tocava) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+    }, { once: true });
+  }
+  var pronto = null;
+  window.pvCarregar = function () {
+    if (pronto) { return pronto; }
+    pronto = new Promise(function (ok) {
+      function nativo() {
+        if (v.canPlayType('application/vnd.apple.mpegurl')) {
+          v.addEventListener('error', function () { if (/\.m3u8/.test(v.currentSrc)) { mp4('erro no leitor'); } }, { once: true });
+          v.src = HLS;
+        } else { mp4('sem hls'); }
+        ok();
+      }
+      // hls.js primeiro (deixa comecar logo numa qualidade boa); leitor do browser so se nao der
+      var s = document.createElement('script');
+      s.src = '/js/hls.min.js'; s.async = true;
+      s.onload = function () {
+        if (!window.Hls || !Hls.isSupported()) { nativo(); return; }
+        var h = new Hls({ capLevelToPlayerSize: true, abrEwmaDefaultEstimate: 4000000 });
+        h.on(Hls.Events.ERROR, function (e, d) { if (d.fatal) { h.destroy(); mp4(d.details); } });
+        h.loadSource(HLS); h.attachMedia(v); ok();
+      };
+      s.onerror = nativo;
+      document.head.appendChild(s);
+    });
+    return pronto;
+  };
 })();
 </script>
 <button class="pv-play" id="pv-play" type="button" aria-label="Ver o vídeo da Marta com som"><span class="pv-som"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Ver com som</span></button>
@@ -1570,16 +1610,21 @@
   function montra(ver) {
     if (!mudo || poupar) { return; }
     if (ver && v.paused) {
-      var arranque = v.play();
-      if (arranque && arranque.catch) { arranque.catch(function () { /* o telemovel nao deixou: fica a capa com o botao */ }); }
+      window.pvCarregar().then(function () {
+        var arranque = v.play();
+        if (arranque && arranque.catch) { arranque.catch(function () { /* o telemovel nao deixou: fica a capa com o botao */ }); }
+      });
     } else if (!ver && !v.paused) { v.pause(); }
   }
   function comecar() {
     if (mudo) { mudo = false; v.muted = false; v.currentTime = 0; caixa.classList.remove('mudo'); }
     caixa.classList.add('comecou');
     v.controls = true;
-    var p = v.play();
-    if (p && p.catch) { p.catch(function (err) { console.error('[WedPal] O video nao arrancou:', err); }); }
+    window.pvQuerTocar = true;
+    window.pvCarregar().then(function () {
+      var p = v.play();
+      if (p && p.catch) { p.catch(function (err) { console.error('[WedPal] O video nao arrancou:', err); }); }
+    });
   }
   document.getElementById('pv-play').addEventListener('click', comecar);
 
