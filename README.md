@@ -16,7 +16,7 @@ de clientes, e assim deve continuar.
 `index.html` e `404.html` na raiz só reencaminham para `/pt/`, com os parâmetros.
 
 O vídeo da Marta (secção logo debaixo do topo de `/pt/`) está em `video/marta.mp4`
-(720p) com a capa `video/marta-capa.jpg`. O GitHub não aceita ficheiros com mais de
+(1080p, 93 MB) com a capa `video/marta-capa.jpg`. O GitHub não aceita ficheiros com mais de
 100 MB e avisa acima de 50 MB: um vídeo novo tem de ser comprimido antes.
 
 ## 1. Links para a app: sempre completos, sempre com a origem
