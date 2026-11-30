@@ -617,6 +617,26 @@
     .wp-palco.pequeno .wp-ilha{top:6px;height:11px;border-radius:8px}
     .wp-palco.pequeno .wp-legenda{display:none}
   }
+
+  /* Video da Marta no topo (Claude, 30/11/2026). No computador fica a direita
+     do titulo, no lugar do telemovel; no telemovel fica logo debaixo do titulo. */
+  .pv-lugar { position:relative; width:100%; aspect-ratio:16/9; }
+  .pv-video { position:absolute; inset:0; border-radius:16px; overflow:hidden; background:#1d1a14; box-shadow:0 14px 40px rgba(44,36,22,.18); }
+  .pv-video video { position:absolute; inset:0; width:100%; height:100%; display:block; background:#1d1a14; }
+  .pv-play { position:absolute; inset:0; display:grid; place-items:center; background:rgba(44,36,22,.15); border:0; padding:0; cursor:pointer; }
+  .pv-play .pv-som { display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:10px 18px; border-radius:999px; background:#fff; color:var(--sage-deep); font:600 15px/1 Inter,sans-serif; box-shadow:0 6px 22px rgba(0,0,0,.28); }
+  .pv-video.mudo .pv-play { background:transparent; }
+  .pv-fechar { display:none; position:absolute; top:6px; right:6px; z-index:3; width:34px; height:34px; border:0; border-radius:50%; background:rgba(0,0,0,.6); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  /* Quando a pessoa desce a pagina com o video a tocar com som, ele fica pequeno no canto */
+  .pv-video.flutua { position:fixed; inset:auto; top:104px; right:16px; width:min(340px,56vw); height:auto; aspect-ratio:16/9; z-index:55; border-radius:12px; box-shadow:0 12px 34px rgba(0,0,0,.35); }
+  .pv-video.flutua .pv-fechar { display:block; }
+  @media (max-width: 640px) { .pv-video.flutua { top:86px; right:10px; } }
+  .pv-play { justify-items:start; padding-left:5%; } /* o botao fica ao lado da Marta, nao por cima da cara */
+  .pv-video.comecou .pv-play { display:none; }
+  .pv-video.comecou { cursor:auto; }
+  .pv-seccao { text-align:center; padding-top:20px; }
+  .pv-seccao h2 { max-width:24em; margin-left:auto; margin-right:auto; }
+  #pv-bloco { max-width:860px; margin:26px auto 0; }
 </style>
 <script>
 /* 18 nov 2026: guarda os parametros de origem (utm, src, bonus, promo), como a
@@ -731,17 +751,138 @@
 </div>
 </div>
 </section>
-<!-- Dores (nova, Claude 12/11) -->
-<section class="dores seccao" style="padding-top:36px;padding-bottom:36px">
+<!-- Video da Marta, numa seccao so dele debaixo do topo (Claude, 30/11/2026) -->
+<section class="pv-seccao seccao" id="video">
 <div class="wrap">
-<p class="rotulo">Reconhecem-se nisto?</p>
-<ul>
-<li><span aria-hidden="true" class="x">✕</span><span>A lista de convidados numa folha de cálculo, os fornecedores num caderno e as tarefas espalhadas por notas no telemóvel.</span></li>
-<li><span aria-hidden="true" class="x">✕</span><span>Chegam ao fim do dia sem saber exactamente o que ainda falta fazer.</span></li>
-<li><span aria-hidden="true" class="x">✕</span><span>Têm medo de se esquecer de alguma coisa importante.</span></li>
+<p class="rotulo">4 minutos com a Marta</p>
+<h2>O <em>WedPal</em> por dentro e as dúvidas de quase todos os noivos</h2>
+<div id="pv-bloco">
+<div class="pv-lugar">
+<div class="pv-video mudo" id="pv-video">
+<video id="pv-v" preload="metadata" muted playsinline poster="/video/marta-capa.jpg" src="/video/marta.mp4"></video>
+<button class="pv-play" id="pv-play" type="button" aria-label="Ver o vídeo da Marta com som"><span class="pv-som"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Ver com som</span></button>
+<button class="pv-fechar" id="pv-fechar" type="button" aria-label="Fechar o vídeo pequeno">&times;</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Preços -->
+<section class="seccao" id="precos">
+<div class="wrap">
+<p class="rotulo">Preço</p>
+<h2>Um pagamento. Acesso até depois do casamento.</h2>
+<p style="margin: 0 0 36px; max-width: 46em">A organização de uma wedding planner, ao vosso ritmo. Cada convidado, cada fornecedor, cada pagamento e cada minuto do dia no sítio certo.</p>
+<div class="planos">
+<div class="plano destaque">
+<p class="selo-escolhido" id="bw-selo">O mais escolhido</p>
+<p class="nome">Completo</p>
+<p class="valor" id="bw-valor">59 €</p>
+<p class="bw-ate" hidden="" id="bw-ate">Só até domingo, 29 de novembro</p>
+<p class="preco-convidado" hidden="" id="preco-convidado">Para convidados: <b>53,10 €</b> (10% de desconto)</p>
+<p class="para">Para organizar o casamento e para o próprio dia</p>
+<ul class="lista">
+<li class="mais">Tudo o que está no Essencial, mais:</li>
+<li><span aria-hidden="true" class="check">✓</span>Mesas e lugares, a planta da sala</li>
+<li><span aria-hidden="true" class="check">✓</span>Guião do dia, hora a hora, com o Modo Dia</li>
+<li><span aria-hidden="true" class="check">✓</span>Menu e música para o DJ</li>
+<li><span aria-hidden="true" class="check">✓</span>Presentes e galeria de fotografias por QR</li>
 </ul>
-<p class="saida">Existe uma forma melhor. Vejam como fica o vosso casamento aqui em baixo.</p>
+<a class="btn" data-plano="completo" href="https://wedpal.martaaguiarcosta.com/#pagamento/completo" style="font-size: 16px; padding: 15px 24px">Quero o Completo</a>
+</div>
+<div class="plano">
+<p class="nome">Essencial</p>
+<p class="valor">29 €</p>
+<p class="bw-nota" hidden="" id="bw-nota">Esta semana o Completo custa o mesmo.</p>
+<p class="para">Para organizar o casamento</p>
+<ul class="lista">
+<li><span aria-hidden="true" class="check">✓</span>Convidados e confirmações online</li>
+<li><span aria-hidden="true" class="check">✓</span>Fornecedores, com propostas e comparação</li>
+<li><span aria-hidden="true" class="check">✓</span>Orçamento e pagamentos</li>
+<li><span aria-hidden="true" class="check">✓</span>Tarefas e agenda</li>
+<li><span aria-hidden="true" class="check">✓</span>Arquivo de propostas e contratos</li>
+<li><span aria-hidden="true" class="check">✓</span>Inspirações por categoria</li>
+</ul>
+<a class="btn-linha" data-plano="essencial" href="https://wedpal.martaaguiarcosta.com/#pagamento/essencial">Quero o Essencial</a>
+</div>
+</div>
+<div class="so-tel">
+<p class="rotulo" style="margin:30px 0 4px">Lado a lado</p>
+<table class="compacta"><thead><tr><th>O que inclui</th><th><b>Completo</b><span id="bw-tabela">59 €</span></th><th><b>Essencial</b>29 €</th></tr></thead><tbody><tr class=""><td>Convidados e confirmações online</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Fornecedores e propostas</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Orçamento e pagamentos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Tarefas e agenda</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Arquivo de contratos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Inspirações</td><td class="c">✓</td><td class="e">✓</td></tr><tr class="dif"><td>Planta das mesas</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Guião do dia e Modo Dia</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Menu e música para o DJ</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Presentes e galeria por QR</td><td class="c">✓</td><td class="n">·</td></tr></tbody></table>
+</div>
 
+<div class="tabela-caixa">
+<table>
+<thead>
+<tr>
+<th scope="col">O que inclui</th>
+<th scope="col">Completo</th>
+<th scope="col">Essencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="modulo-nome">Convidados e confirmações online</span><span class="modulo-desc">Cada convidado responde pelo telemóvel e a vossa lista actualiza-se sozinha.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Fornecedores, com propostas e comparação</span><span class="modulo-desc">As propostas frente a frente, para escolherem pelo que está incluído e não só pelo preço.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Orçamento e pagamentos</span><span class="modulo-desc">O previsto, o que já está pago e o que falta, rubrica a rubrica.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Tarefas e agenda</span><span class="modulo-desc">A checklist acerta-se à vossa data, e tudo o que tem dia marcado vai para a agenda.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Arquivo de propostas e contratos</span><span class="modulo-desc">Os PDF e os contratos guardados junto do fornecedor a que pertencem.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Inspirações por categoria</span><span class="modulo-desc">Imagens e links do Pinterest arrumados por tema, num mood board só vosso.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Mesas e lugares, a planta da sala</span><span class="modulo-desc">Arrastam as mesas e os convidados com o dedo, até a sala ficar fechada.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Guião do dia, hora a hora, com o Modo Dia</span><span class="modulo-desc">O dia inteiro hora a hora. No próprio dia, mostra o que está a acontecer e liga a quem trata dele.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Menu e música para o DJ</span><span class="modulo-desc">As ementas e as provas num sítio, e a folha com as músicas pronta a entregar ao DJ.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Presentes e galeria de fotografias por QR</span><span class="modulo-desc">Os convidados reservam o presente e, com um QR na mesa, enviam as fotografias que tiraram.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 22px 0 0; font-size: 15px; color: var(--brown-muted)">Pagamento único · IVA incluído · acesso até depois do casamento</p>
+<div class="escolher">
+<p>Qual escolher?</p>
+<p>Se vão precisar da planta das mesas ou do guião do dia, levem já o Completo. Se ainda estão no início, o Essencial chega.</p>
+<p>Podem começar pelo Essencial e passar para o Completo mais tarde por <strong>39 €</strong>, sem perder nada do que já fizeram.</p>
+</div>
+<p style="margin: 22px 0 0; font-size: 16px">Nas duas versões: os dados guardados em qualquer dispositivo, todas as actualizações incluídas e suporte por email em menos de 24 horas.</p>
+<p class="garantia"><span aria-hidden="true" class="check">✓</span><span>14 dias para experimentar. Se não for para vocês, devolvemos o valor pago, sem perguntas.</span></p>
+<p class="pagamentos">MB Way · cartão · PayPal · Apple Pay · Google Pay</p>
 </div>
 </section>
 <!-- Demonstração -->
@@ -866,48 +1007,6 @@
 </div>
 </div>
 </section>
-<!-- Ecrãs reais -->
-<section class="seccao">
-<div class="wrap">
-<p class="rotulo">Por dentro</p>
-<h2 style="margin-bottom: 32px">Ecrãs reais, de um casamento de exemplo</h2>
-<div class="grelha deslizar">
-<div>
-<img alt="Ecrã dos Convidados do WedPal, com quem confirmou e quem falta" src="/img/demo/demo-convidados.webp"/>
-<p><strong style="color: var(--brown-heading)">Convidados.</strong> Quem confirmou, quem falta e quem ainda não tem mesa.</p>
-</div>
-<div>
-<img alt="Ecrã da planta da sala do WedPal, com as mesas dispostas" src="/img/demo/demo-planta.webp"/>
-<p><strong style="color: var(--brown-heading)">Planta da sala.</strong> Arrastam as mesas e os convidados.</p>
-</div>
-<div>
-<img alt="Ecrã do Orçamento do WedPal, com o pago e o que falta" src="/img/demo/demo-orcamento.webp"/>
-<p><strong style="color: var(--brown-heading)">Orçamento.</strong> Quanto já pagaram e quanto ainda falta.</p>
-</div>
-<div>
-<img alt="Ecrã da Timeline do dia do WedPal, momento a momento" src="/img/demo/demo-timeline.webp"/>
-<p><strong style="color: var(--brown-heading)">O guião do dia.</strong> Cada momento à hora certa, com quem trata dele.</p>
-</div>
-</div>
-<p class="dica-deslizar">Deslizem para o lado →</p>
-
-</div>
-</section>
-<!-- Quem o fez -->
-<section class="autoria seccao">
-<div class="wrap">
-<div class="autoria-imagem">
-<img alt="Marta, criadora do WedPal" src="/img/sobre-fundadora.jpg"/>
-</div>
-<div class="autoria-texto">
-<p class="rotulo">Quem o fez</p>
-<p class="frase-grande">Passei mais de 10 anos a planear casamentos. Vi de perto o stress, as folhas de cálculo e as noites perdidas.</p>
-<p style="margin: 0 0 18px">Depois de ser mãe deixei a profissão, mas não a vontade de ajudar noivos. O <em>WedPal</em> é tudo o que aprendi, nas vossas mãos.</p>
-<p class="assinatura" style="margin: 0; font-size: 20px; color: var(--brown-heading)">Marta</p>
-
-</div>
-</div>
-</section>
 <!-- Testemunhos -->
 <section class="testemunhos seccao">
 <div class="wrap">
@@ -935,124 +1034,6 @@
 <p>Madrinha que o ofereceu à afilhada · <a href="/img/testemunho-3.png">ver a mensagem original</a></p>
 </div>
 </div>
-</div>
-</section>
-<!-- Preços -->
-<section class="seccao" id="precos">
-<div class="wrap">
-<p class="rotulo">Preço</p>
-<h2>Um pagamento. Acesso até depois do casamento.</h2>
-<p style="margin: 0 0 36px; max-width: 46em">A organização de uma wedding planner, ao vosso ritmo. Cada convidado, cada fornecedor, cada pagamento e cada minuto do dia no sítio certo.</p>
-<div class="planos">
-<div class="plano destaque">
-<p class="selo-escolhido" id="bw-selo">O mais escolhido</p>
-<p class="nome">Completo</p>
-<p class="valor" id="bw-valor">59 €</p>
-<p class="bw-ate" hidden="" id="bw-ate">Só até domingo, 29 de novembro</p>
-<p class="preco-convidado" hidden="" id="preco-convidado">Para convidados: <b>53,10 €</b> (10% de desconto)</p>
-<p class="para">Para organizar o casamento e para o próprio dia</p>
-<ul class="lista">
-<li class="mais">Tudo o que está no Essencial, mais:</li>
-<li><span aria-hidden="true" class="check">✓</span>Mesas e lugares, a planta da sala</li>
-<li><span aria-hidden="true" class="check">✓</span>Guião do dia, hora a hora, com o Modo Dia</li>
-<li><span aria-hidden="true" class="check">✓</span>Menu e música para o DJ</li>
-<li><span aria-hidden="true" class="check">✓</span>Presentes e galeria de fotografias por QR</li>
-</ul>
-<a class="btn" data-plano="completo" href="https://wedpal.martaaguiarcosta.com/#pagamento/completo" style="font-size: 16px; padding: 15px 24px">Quero o Completo</a>
-</div>
-<div class="plano">
-<p class="nome">Essencial</p>
-<p class="valor">29 €</p>
-<p class="bw-nota" hidden="" id="bw-nota">Esta semana o Completo custa o mesmo.</p>
-<p class="para">Para organizar o casamento</p>
-<ul class="lista">
-<li><span aria-hidden="true" class="check">✓</span>Convidados e confirmações online</li>
-<li><span aria-hidden="true" class="check">✓</span>Fornecedores, com propostas e comparação</li>
-<li><span aria-hidden="true" class="check">✓</span>Orçamento e pagamentos</li>
-<li><span aria-hidden="true" class="check">✓</span>Tarefas e agenda</li>
-<li><span aria-hidden="true" class="check">✓</span>Arquivo de propostas e contratos</li>
-<li><span aria-hidden="true" class="check">✓</span>Inspirações por categoria</li>
-</ul>
-<a class="btn-linha" data-plano="essencial" href="https://wedpal.martaaguiarcosta.com/#pagamento/essencial">Quero o Essencial</a>
-</div>
-</div>
-<div class="so-tel">
-<p class="rotulo" style="margin:30px 0 4px">Lado a lado</p>
-<table class="compacta"><thead><tr><th>O que inclui</th><th><b>Completo</b><span id="bw-tabela">59 €</span></th><th><b>Essencial</b>29 €</th></tr></thead><tbody><tr class=""><td>Convidados e confirmações online</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Fornecedores e propostas</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Orçamento e pagamentos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Tarefas e agenda</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Arquivo de contratos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Inspirações</td><td class="c">✓</td><td class="e">✓</td></tr><tr class="dif"><td>Planta das mesas</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Guião do dia e Modo Dia</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Menu e música para o DJ</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Presentes e galeria por QR</td><td class="c">✓</td><td class="n">·</td></tr></tbody></table>
-</div>
-
-<div class="tabela-caixa">
-<table>
-<thead>
-<tr>
-<th scope="col">O que inclui</th>
-<th scope="col">Completo</th>
-<th scope="col">Essencial</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="modulo-nome">Convidados e confirmações online</span><span class="modulo-desc">Cada convidado responde pelo telemóvel e a vossa lista actualiza-se sozinha.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Fornecedores, com propostas e comparação</span><span class="modulo-desc">As propostas frente a frente, para escolherem pelo que está incluído e não só pelo preço.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Orçamento e pagamentos</span><span class="modulo-desc">O previsto, o que já está pago e o que falta, rubrica a rubrica.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Tarefas e agenda</span><span class="modulo-desc">A checklist acerta-se à vossa data, e tudo o que tem dia marcado vai para a agenda.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Arquivo de propostas e contratos</span><span class="modulo-desc">Os PDF e os contratos guardados junto do fornecedor a que pertencem.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Inspirações por categoria</span><span class="modulo-desc">Imagens e links do Pinterest arrumados por tema, num mood board só vosso.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Mesas e lugares, a planta da sala</span><span class="modulo-desc">Arrastam as mesas e os convidados com o dedo, até a sala ficar fechada.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Guião do dia, hora a hora, com o Modo Dia</span><span class="modulo-desc">O dia inteiro hora a hora. No próprio dia, mostra o que está a acontecer e liga a quem trata dele.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Menu e música para o DJ</span><span class="modulo-desc">As ementas e as provas num sítio, e a folha com as músicas pronta a entregar ao DJ.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
-</tr>
-<tr>
-<td><span class="modulo-nome">Presentes e galeria de fotografias por QR</span><span class="modulo-desc">Os convidados reservam o presente e, com um QR na mesa, enviam as fotografias que tiraram.</span></td>
-<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
-<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p style="margin: 22px 0 0; font-size: 15px; color: var(--brown-muted)">Pagamento único · IVA incluído · acesso até depois do casamento</p>
-<div class="escolher">
-<p>Qual escolher?</p>
-<p>Se vão precisar da planta das mesas ou do guião do dia, levem já o Completo. Se ainda estão no início, o Essencial chega.</p>
-<p>Podem começar pelo Essencial e passar para o Completo mais tarde por <strong>39 €</strong>, sem perder nada do que já fizeram.</p>
-</div>
-<p style="margin: 22px 0 0; font-size: 16px">Nas duas versões: os dados guardados em qualquer dispositivo, todas as actualizações incluídas e suporte por email em menos de 24 horas.</p>
-<p class="garantia"><span aria-hidden="true" class="check">✓</span><span>14 dias para experimentar. Se não for para vocês, devolvemos o valor pago, sem perguntas.</span></p>
-<p class="pagamentos">MB Way · cartão · PayPal · Apple Pay · Google Pay</p>
 </div>
 </section>
 <!-- FAQ -->
@@ -1553,6 +1534,67 @@
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('a[href^="' + APP + '/#"]').forEach(completar);
   });
+})();
+</script>
+<script>
+/* Video da Marta (Claude, 30/11/2026).
+   - Fica numa seccao so dele, logo debaixo do topo, e ve-se todo, sem pedir email.
+   - Quando aparece no ecra, mexe sozinho sem som, em repeticao nos primeiros
+     MONTRA segundos (as legendas estao no video). «Ver com som» recomeca do
+     inicio com som.
+   - Com som, se a pessoa descer a pagina, o video fica pequeno no canto (com x).
+   - Os precos vem logo a seguir ao video (a Marta acaba a aconselhar o Completo).
+   - Medicao: video_play / video_progresso (GA) e VideoPlay / Video25..95 (Pixel). */
+(function () {
+  var MONTRA = 39;
+  function ga(nome, params) { if (window.gtag) { gtag('event', nome, params || {}); } }
+  function px(nome, dados) { if (window.fbq) { fbq('trackCustom', nome, dados || {}); } }
+
+  var caixa = document.getElementById('pv-video');
+  var v = document.getElementById('pv-v');
+  var viu = {}, mudo = true;
+  var poupar = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+
+  function montra(ver) {
+    if (!mudo || poupar) { return; }
+    if (ver && v.paused) {
+      var arranque = v.play();
+      if (arranque && arranque.catch) { arranque.catch(function () { /* o telemovel nao deixou: fica a capa com o botao */ }); }
+    } else if (!ver && !v.paused) { v.pause(); }
+  }
+  function comecar() {
+    if (mudo) { mudo = false; v.muted = false; v.currentTime = 0; caixa.classList.remove('mudo'); }
+    caixa.classList.add('comecou');
+    v.controls = true;
+    var p = v.play();
+    if (p && p.catch) { p.catch(function (err) { console.error('[WedPal] O video nao arrancou:', err); }); }
+  }
+  document.getElementById('pv-play').addEventListener('click', comecar);
+
+  // ---- video pequeno no canto quando se desce a pagina ----
+  var lugar = caixa.parentNode, fechado = false, visivel = true;
+  function flutuar() { caixa.classList.toggle('flutua', !visivel && !mudo && !fechado && !v.paused); }
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; montra(visivel); flutuar(); }, { threshold: 0.35 }).observe(lugar);
+  }
+  v.addEventListener('pause', flutuar);
+  document.getElementById('pv-fechar').addEventListener('click', function () { fechado = true; v.pause(); caixa.classList.remove('flutua'); });
+
+  v.addEventListener('play', function () {
+    flutuar();
+    if (mudo) { return; }
+    if (!viu.play) { viu.play = 1; ga('video_play'); px('VideoPlay'); }
+  });
+  v.addEventListener('timeupdate', function () {
+    if (mudo) { if (v.currentTime >= MONTRA - 0.3) { v.currentTime = 0; } return; }
+    var d = v.duration || 0;
+    if (!d) { return; }
+    [25, 50, 75, 95].forEach(function (p) {
+      if (v.currentTime / d * 100 >= p && !viu[p]) { viu[p] = 1; ga('video_progresso', { percentagem: p }); px('Video' + p); }
+    });
+  });
+  v.addEventListener('ended', function () { fechado = true; caixa.classList.remove('flutua'); });
+  v.addEventListener('error', function () { console.error('[WedPal] O video nao carregou:', v.error); });
 })();
 </script>
 </body>
