@@ -630,7 +630,9 @@
   /* Quando a pessoa desce a pagina com o video a tocar com som, ele fica pequeno no canto */
   .pv-video.flutua { position:fixed; inset:auto; top:104px; right:16px; width:min(340px,56vw); height:auto; aspect-ratio:16/9; z-index:55; border-radius:12px; box-shadow:0 12px 34px rgba(0,0,0,.35); }
   .pv-video.flutua .pv-fechar { display:block; }
-  @media (max-width: 640px) { .pv-video.flutua { top:86px; right:10px; } }
+  @media (max-width: 640px) { .pv-video.flutua { top:86px; right:10px; width:40vw; aspect-ratio:4/5; } }
+  .pv-lugar.ao-alto { aspect-ratio:4/5; }
+  .pv-lugar.ao-alto .pv-play { justify-items:center; align-items:end; padding:0 0 26% 0; } /* no telemovel o botao fica por baixo da cara */
   .pv-play { justify-items:start; padding-left:5%; } /* o botao fica ao lado da Marta, nao por cima da cara */
   .pv-video.comecou .pv-play { display:none; }
   .pv-video.comecou { cursor:auto; }
@@ -759,7 +761,17 @@
 <div id="pv-bloco">
 <div class="pv-lugar">
 <div class="pv-video mudo" id="pv-video">
-<video id="pv-v" preload="metadata" muted playsinline poster="/video/marta-capa.jpg" src="/video/marta.mp4?v=1080"></video>
+<video id="pv-v" preload="metadata" muted playsinline></video>
+<script>
+/* Telemovel: versao 4:5 (ao alto), feita para o ecra do telemovel. Computador: horizontal. */
+(function () {
+  var v = document.getElementById('pv-v');
+  var tel = window.matchMedia && matchMedia('(max-width: 640px)').matches;
+  v.poster = tel ? '/video/marta-4x5-capa.jpg' : '/video/marta-capa.jpg';
+  v.src = tel ? '/video/marta-4x5.mp4?v=1' : '/video/marta.mp4?v=1080';
+  if (tel) { document.getElementById('pv-video').parentNode.classList.add('ao-alto'); }
+})();
+</script>
 <button class="pv-play" id="pv-play" type="button" aria-label="Ver o vídeo da Marta com som"><span class="pv-som"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Ver com som</span></button>
 <button class="pv-fechar" id="pv-fechar" type="button" aria-label="Fechar o vídeo pequeno">&times;</button>
 </div>
