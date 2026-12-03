@@ -646,6 +646,35 @@
   #pv-bloco { max-width:860px; margin:26px auto 0; }
 </style>
 <script>
+/* Modo interno (3/12/2026): as visitas do Francisco, da Marta e os testes nao contam.
+   Abrir a pagina uma vez com ?interno=1 em cada browser (computador, telemovel e o do
+   Instagram). Nesse browser deixam de carregar o Google Analytics, o Pixel da Meta e o
+   Clarity, e aparece um aviso pequeno. ?interno=0 volta a contar. */
+(function () {
+  var interno = false;
+  try {
+    var p = new URLSearchParams(window.location.search), q = p.get('interno');
+    if (q === '1') { localStorage.setItem('wedpal_interno', '1'); }
+    if (q === '0') { localStorage.removeItem('wedpal_interno'); }
+    interno = localStorage.getItem('wedpal_interno') === '1';
+    if (q !== null && window.history.replaceState) {
+      p.delete('interno');
+      var resto = p.toString();
+      history.replaceState(null, '', location.pathname + (resto ? '?' + resto : '') + location.hash);
+    }
+  } catch (err) { interno = false; }
+  window.WEDPAL_INTERNO = interno;
+  if (interno) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var a = document.createElement('div');
+      a.textContent = 'Modo interno: esta visita não conta';
+      a.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;background:#2B241A;color:#fff;font:600 12px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;opacity:.85;pointer-events:none';
+      document.body.appendChild(a);
+    });
+  }
+})();
+</script>
+<script>
 /* 18 nov 2026: guarda os parametros de origem (utm, src, bonus, promo), como a
    pagina antiga fazia em src/services/utm.js, com a mesma chave e o mesmo
    formato. Sem isto, quem comprava a partir desta pagina chegava ao pagamento
@@ -664,7 +693,7 @@
     console.error('[WedPal] Erro ao guardar a origem da visita:', err);
   }
 })();
-</script><link href="https://lp.wedpal.martaaguiarcosta.com/pt/" rel="canonical"/><meta content="Do primeiro orçamento à última dança: convidados, mesas, orçamento, fornecedores e o guião do dia num só sítio. Pagamento único desde 29 €." name="description"/><meta content="website" property="og_type"/><meta content="https://lp.wedpal.martaaguiarcosta.com/pt/" property="og_url"/><meta content="WedPal · organizem o vosso casamento num só sítio" property="og_title"/><meta content="Do primeiro orçamento à última dança: convidados, mesas, orçamento, fornecedores e o guião do dia num só sítio. Pagamento único desde 29 €." property="og_description"/><meta content="https://wedpal.martaaguiarcosta.com/og-image.png?v=2" property="og_image"/><meta content="pt_PT" property="og_locale"/><meta content="summary_large_image" name="twitter_card"/><link href="/favicon.png" rel="icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-MKDTC86RTV"></script>
+</script><link href="https://lp.wedpal.martaaguiarcosta.com/pt/" rel="canonical"/><meta content="Do primeiro orçamento à última dança: convidados, mesas, orçamento, fornecedores e o guião do dia num só sítio. Pagamento único desde 29 €." name="description"/><meta content="website" property="og_type"/><meta content="https://lp.wedpal.martaaguiarcosta.com/pt/" property="og_url"/><meta content="WedPal · organizem o vosso casamento num só sítio" property="og_title"/><meta content="Do primeiro orçamento à última dança: convidados, mesas, orçamento, fornecedores e o guião do dia num só sítio. Pagamento único desde 29 €." property="og_description"/><meta content="https://wedpal.martaaguiarcosta.com/og-image.png?v=2" property="og_image"/><meta content="pt_PT" property="og_locale"/><meta content="summary_large_image" name="twitter_card"/><link href="/favicon.png" rel="icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><script>if (!window.WEDPAL_INTERNO) { var gaS = document.createElement('script'); gaS.async = true; gaS.src = 'https://www.googletagmanager.com/gtag/js?id=G-MKDTC86RTV'; document.head.appendChild(gaS); }</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -672,6 +701,7 @@
   gtag('config', 'G-MKDTC86RTV');
 </script>
 <script>
+  if (!window.WEDPAL_INTERNO) {
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -682,8 +712,10 @@
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1951778668806317');
   fbq('track', 'PageView');
+  }
 </script>
 <script>
+  if (!window.WEDPAL_INTERNO)
   (function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
