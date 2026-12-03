@@ -624,7 +624,12 @@
   .pv-video { position:absolute; inset:0; border-radius:16px; overflow:hidden; background:#1d1a14; box-shadow:0 14px 40px rgba(44,36,22,.18); }
   .pv-video video { position:absolute; inset:0; width:100%; height:100%; display:block; background:#1d1a14; }
   .pv-play { position:absolute; inset:0; display:grid; place-items:center; background:rgba(44,36,22,.15); border:0; padding:0; cursor:pointer; }
-  .pv-play .pv-som { display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:10px 18px; border-radius:999px; background:#fff; color:var(--sage-deep); font:600 15px/1 Inter,sans-serif; box-shadow:0 6px 22px rgba(0,0,0,.28); }
+  .pv-play .pv-som { display:inline-flex; align-items:center; gap:10px; min-height:54px; padding:14px 24px; border-radius:999px; background:var(--sage-deep); color:#fff; font:600 17px/1.1 Inter,sans-serif; box-shadow:0 8px 26px rgba(0,0,0,.32); animation:pv-pulsa 2.2s ease-out infinite; }
+  /* Convite grande a ligar o som (3/12/2026): o telemovel nao deixa o video comecar com som sozinho */
+  @keyframes pv-pulsa { 0% { box-shadow:0 8px 26px rgba(0,0,0,.32), 0 0 0 0 rgba(255,255,255,.6); } 70% { box-shadow:0 8px 26px rgba(0,0,0,.32), 0 0 0 18px rgba(255,255,255,0); } 100% { box-shadow:0 8px 26px rgba(0,0,0,.32), 0 0 0 0 rgba(255,255,255,0); } }
+  @media (prefers-reduced-motion: reduce) { .pv-play .pv-som { animation:none; } }
+  .pv-som .pv-tel { display:none; }
+  @media (max-width: 640px) { .pv-som .pv-tel { display:inline; } .pv-som .pv-pc { display:none; } }
   .pv-video.mudo .pv-play { background:transparent; }
   .pv-fechar { display:none; position:absolute; top:6px; right:6px; z-index:3; width:34px; height:34px; border:0; border-radius:50%; background:rgba(0,0,0,.6); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
   /* Quando a pessoa desce a pagina com o video a tocar com som, ele fica pequeno no canto */
@@ -812,7 +817,7 @@
   };
 })();
 </script>
-<button class="pv-play" id="pv-play" type="button" aria-label="Ver o vídeo da Marta com som"><span class="pv-som"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Ver com som</span></button>
+<button class="pv-play" id="pv-play" type="button" aria-label="Ver o vídeo da Marta com som"><span class="pv-som"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="pv-tel">Toca para ouvir a Marta</span><span class="pv-pc">Clica para ouvir a Marta</span></span></button>
 <button class="pv-fechar" id="pv-fechar" type="button" aria-label="Fechar o vídeo pequeno">&times;</button>
 </div>
 </div>
@@ -1596,11 +1601,14 @@
      inicio com som.
    - Com som, se a pessoa descer a pagina, o video fica pequeno no canto (com x).
    - Os precos vem logo a seguir ao video (a Marta acaba a aconselhar o Completo).
-   - Medicao: video_play / video_progresso (GA) e VideoPlay / Video25..95 (Pixel). */
+   - Medicao: video_play / video_progresso (GA) e VideoPlay / Video25..95 (Pixel).
+     Sem som (3/12/2026): video_montra (viu 3 s) e video_montra_fim (viu os 39 s),
+     no GA, no Pixel (VideoMontra) e no Clarity; ver_com_som no Clarity. */
 (function () {
   var MONTRA = 39;
   function ga(nome, params) { if (window.gtag) { gtag('event', nome, params || {}); } }
   function px(nome, dados) { if (window.fbq) { fbq('trackCustom', nome, dados || {}); } }
+  function cl(nome) { if (window.clarity) { clarity('event', nome); } }
 
   var caixa = document.getElementById('pv-video');
   var v = document.getElementById('pv-v');
@@ -1617,7 +1625,7 @@
     } else if (!ver && !v.paused) { v.pause(); }
   }
   function comecar() {
-    if (mudo) { mudo = false; v.muted = false; v.currentTime = 0; caixa.classList.remove('mudo'); }
+    if (mudo) { cl('ver_com_som'); mudo = false; v.muted = false; v.currentTime = 0; caixa.classList.remove('mudo'); }
     caixa.classList.add('comecou');
     v.controls = true;
     window.pvQuerTocar = true;
@@ -1643,7 +1651,14 @@
     if (!viu.play) { viu.play = 1; ga('video_play'); px('VideoPlay'); }
   });
   v.addEventListener('timeupdate', function () {
-    if (mudo) { if (v.currentTime >= MONTRA - 0.3) { v.currentTime = 0; } return; }
+    if (mudo) {
+      if (!viu.montra && v.currentTime >= 3) { viu.montra = 1; ga('video_montra'); px('VideoMontra'); cl('video_montra'); }
+      if (v.currentTime >= MONTRA - 0.3) {
+        if (!viu.montraFim) { viu.montraFim = 1; ga('video_montra_fim'); cl('video_montra_fim'); }
+        v.currentTime = 0;
+      }
+      return;
+    }
     var d = v.duration || 0;
     if (!d) { return; }
     [25, 50, 75, 95].forEach(function (p) {
