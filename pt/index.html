@@ -644,6 +644,18 @@
   .pv-seccao { text-align:center; padding-top:20px; }
   .pv-seccao h2 { max-width:24em; margin-left:auto; margin-right:auto; }
   #pv-bloco { max-width:860px; margin:26px auto 0; }
+
+  /* Teste A/B (4/12/2026) */
+  html:not(.versao-b) .so-b { display:none !important; }
+  html.versao-b .so-a { display:none !important; }
+  html.versao-b #video, html.versao-b #precos, html.versao-b .barra { display:none !important; }
+  html.versao-b.demo-feita #video, html.versao-b.demo-feita #precos { display:block !important; }
+  .saltar { margin:18px 0 0; font-size:14px; }
+  .saltar a { color:var(--brown-muted); }
+  .cta-baixo { margin:30px 0 0; }
+  .cta-baixo .depois { display:none; }
+  html.demo-feita .cta-baixo .antes { display:none; }
+  html.demo-feita .cta-baixo .depois { display:inline; }
 </style>
 <script>
 /* Modo interno (3/12/2026): as visitas do Francisco, da Marta e os testes nao contam.
@@ -672,6 +684,28 @@
       document.body.appendChild(a);
     });
   }
+})();
+</script>
+<script>
+/* Teste A/B (4/12/2026): metade das pessoas ve a pagina de sempre (A) e metade a versao B,
+   em que a demonstracao vem logo a seguir ao topo e o video da Marta e os precos so
+   aparecem quando a demonstracao acaba. Cada browser fica sempre com a mesma versao
+   (localStorage wedpal_versao). ?versao=a ou ?versao=b escolhe a versao nesse browser.
+   A versao fica no endereco (versao=a / versao=b) para o Google Analytics e o Clarity. */
+(function () {
+  var v = null;
+  try {
+    var p = new URLSearchParams(location.search), q = (p.get('versao') || '').toLowerCase();
+    if (q === 'a' || q === 'b') { localStorage.setItem('wedpal_versao', q); }
+    v = localStorage.getItem('wedpal_versao');
+    if (v !== 'a' && v !== 'b') { v = Math.random() < 0.5 ? 'a' : 'b'; localStorage.setItem('wedpal_versao', v); }
+    if (p.get('versao') !== v && window.history.replaceState) {
+      p.set('versao', v);
+      history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+    }
+  } catch (err) { v = v || 'a'; }
+  window.WEDPAL_VERSAO = v;
+  document.documentElement.classList.add('versao-' + v);
 })();
 </script>
 <script>
@@ -793,7 +827,7 @@
 <!-- Video da Marta, numa seccao so dele debaixo do topo (Claude, 30/11/2026) -->
 <section class="pv-seccao seccao" id="video">
 <div class="wrap">
-<p class="rotulo">4 minutos com a Marta</p>
+<p class="rotulo"><span class="so-b">O passo seguinte · </span>4 minutos com a Marta</p>
 <h2>O <em>WedPal</em> por dentro e as dúvidas de quase todos os noivos</h2>
 <div id="pv-bloco">
 <div class="pv-lugar">
@@ -977,7 +1011,7 @@
 <!-- Demonstração -->
 <section class="demo seccao" id="demo">
 <div class="wrap">
-<p class="rotulo">Experimentem</p>
+<p class="rotulo"><span class="so-a">Experimentem</span><span class="so-b">Comecem por aqui</span></p>
 <h2>Vejam como seria o vosso painel</h2>
 <p style="margin: 0 0 32px; max-width: 46em">Respondem a cinco perguntas e o <em>WedPal</em> mostra-vos o vosso casamento: os vossos nomes, a contagem e o que convém tratar agora.</p>
 <div class="demo-cartao">
@@ -1039,6 +1073,7 @@
 <button class="btn" id="avancar" style="font-size: 16px; padding: 15px 30px" type="button">Continuar</button>
 <button class="btn-texto escondido" id="voltar" type="button">Voltar</button>
 </div>
+<p class="saltar so-b"><a href="#precos">Preferem ver já os preços?</a></p>
 </div>
 <div class="escondido" id="resultado">
 <h3 id="saudacao" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 32px; margin: 0 0 6px"></h3>
@@ -1065,7 +1100,7 @@
 </div>
 </div>
 <div class="demo-accoes">
-<a class="btn" href="#precos">Quero o nosso painel a sério · desde 29 €</a>
+<a class="btn so-a" data-demo-cta="" href="#precos">Quero o nosso painel a sério · desde 29 €</a><a class="btn so-b" data-demo-cta="" href="#video">Continuar: a Marta e os preços</a>
 <button class="btn-texto" id="recomecar" type="button">Recomeçar</button>
 </div>
 <p style="margin: 14px 0 0; font-size: 14px; color: var(--brown-muted)">Isto é uma pré-visualização. No <em>WedPal</em> há mais nove módulos à vossa espera.</p>
@@ -1075,6 +1110,10 @@
 
 </div>
 </section>
+<script>
+/* Teste A/B: na versao B a demonstracao passa para logo a seguir ao topo. */
+if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementById('demo'), v = document.getElementById('video'); if (d && v) { v.parentNode.insertBefore(d, v); } })(); }
+</script>
 <!-- Para os convidados -->
 <section class="convidados seccao">
 <div class="wrap">
@@ -1089,7 +1128,7 @@
 <li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Encontra a tua mesa.</strong> No dia, procuram o nome e vêem logo onde ficam.</span></li>
 <li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Galeria do casamento.</strong> Com um QR em cada mesa, enviam as fotografias que tiraram.</span></li>
 </ul>
-
+<p class="cta-baixo so-b"><a class="btn" href="#demo"><span class="antes">Ver como fica o nosso painel</span><span class="depois">Ver os preços</span></a></p>
 </div>
 <div class="convidados-imagem">
 <img alt="Página de confirmação de presença que o convidado abre no telemóvel" src="/img/convidados/rsvp-pt.webp"/>
@@ -1123,6 +1162,7 @@
 <p>Madrinha que o ofereceu à afilhada · <a href="/img/testemunho-3.png">ver a mensagem original</a></p>
 </div>
 </div>
+<p class="cta-baixo so-b"><a class="btn" href="#demo"><span class="antes">Ver como fica o nosso painel</span><span class="depois">Ver os preços</span></a></p>
 </div>
 </section>
 <!-- FAQ -->
@@ -1157,6 +1197,7 @@
 <summary>O que acontece depois de pagar?</summary>
 <p>Recebem um email com o código de acesso. Entram no <em>WedPal</em>, inserem o código e fazem login com a conta Google ou com email e password. É imediato.</p>
 </details>
+<p class="cta-baixo so-b"><a class="btn" href="#demo"><span class="antes">Ver como fica o nosso painel</span><span class="depois">Ver os preços</span></a></p>
 </div>
 </section>
 <!-- Partilha -->
@@ -1391,6 +1432,7 @@
   for (var i = 0; i < compras.length; i++) {
     compras[i].addEventListener('click', function (ev) {
       var plano = ev.currentTarget.getAttribute('data-plano');
+      if (window.clarity) { clarity('event', 'checkout_' + plano); }
       if (window.gtag) {
         gtag('event', 'checkout_clique', { plano: plano, origem: 'lp-b', currency: 'EUR',
              value: plano === 'completo' ? (window.wedpalBlackWeek ? 29 : 59) : 29 });
@@ -1416,6 +1458,7 @@
 (function () {
   function ga(nome, params) { if (window.gtag) { gtag('event', nome, params || {}); } }
   function px(nome) { if (window.fbq) { fbq('trackCustom', nome); } }
+  function cl(nome) { if (window.clarity) { clarity('event', nome); } }
 
   // Consentimento do Clarity, com a mesma memória do resto do site
   function consentir() { if (window.clarity) { clarity('consent'); } }
@@ -1429,18 +1472,18 @@
   var resultado = document.getElementById('resultado');
   if (avancar) {
     avancar.addEventListener('click', function () {
-      if (!comecou) { comecou = true; px('DemoIniciada'); ga('demo_iniciada'); }
+      if (!comecou) { comecou = true; px('DemoIniciada'); ga('demo_iniciada'); cl('demo_iniciada'); }
       setTimeout(function () {
         if (resultado && !resultado.classList.contains('escondido') && !resultado.getAttribute('data-contado')) {
           resultado.setAttribute('data-contado', '1');
-          px('DemoConcluida'); ga('demo_concluida');
+          px('DemoConcluida'); ga('demo_concluida'); cl('demo_concluida');
         }
       }, 60);
     });
   }
-  var ctaFinal = resultado ? resultado.querySelector('a[href="#precos"]') : null;
-  if (ctaFinal) {
-    ctaFinal.addEventListener('click', function () { px('DemoQueroComprar'); ga('demo_quero_comprar'); });
+  var ctaFinal = resultado ? resultado.querySelectorAll('a[data-demo-cta]') : [];
+  for (var k = 0; k < ctaFinal.length; k++) {
+    ctaFinal[k].addEventListener('click', function () { px('DemoQueroComprar'); ga('demo_quero_comprar'); cl('demo_quero_comprar'); });
   }
 
   // Chegada aos preços
@@ -1450,7 +1493,7 @@
       for (var i = 0; i < entradas.length; i++) {
         if (entradas[i].isIntersecting) {
           obs.disconnect();
-          px('PrecosAVista'); ga('precos_a_vista');
+          px('PrecosAVista'); ga('precos_a_vista'); cl('precos_a_vista');
           return;
         }
       }
@@ -1699,6 +1742,33 @@
   });
   v.addEventListener('ended', function () { fechado = true; caixa.classList.remove('flutua'); });
   v.addEventListener('error', function () { console.error('[WedPal] O video nao carregou:', v.error); });
+})();
+</script>
+<script>
+/* Teste A/B, versao B: o video e os precos aparecem quando a demonstracao acaba
+   (ou com «Preferem ver ja os precos?» e os botoes que levam aos precos). */
+(function () {
+  if (window.clarity) { clarity('set', 'versao', window.WEDPAL_VERSAO || 'a'); }
+  if (window.WEDPAL_VERSAO !== 'b') { return; }
+  var html = document.documentElement;
+  function abrir() { html.classList.add('demo-feita'); }
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest) { return; }
+    var c = ev.target.closest('.cta-baixo a');
+    if (c && html.classList.contains('demo-feita')) {
+      ev.preventDefault();
+      document.getElementById('precos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (ev.target.closest('a[href="#precos"], a[href="#video"]')) { abrir(); }
+  }, true);
+  var res = document.getElementById('resultado');
+  new MutationObserver(function () {
+    if (!res.classList.contains('escondido')) {
+      abrir();
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }).observe(res, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>
