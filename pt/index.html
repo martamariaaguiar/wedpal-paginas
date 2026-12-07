@@ -1018,8 +1018,8 @@
 <div id="perguntas">
 <p style="margin: 0 0 22px; font-size: 14px; font-weight: 600; color: var(--sage-deep)">Passo <span id="num-passo">1</span> de 5</p>
 <div class="passo" data-passo="1">
-<h3>Como se chamam os noivos?</h3>
-<p class="demo-ajuda">São os nomes que aparecem no vosso painel.</p>
+<h3><span class="so-a">Como se chamam os noivos?</span><span class="so-b">Por fim, como se chamam os noivos?</span></h3>
+<p class="demo-ajuda"><span class="so-a">São os nomes que aparecem no vosso painel.</span><span class="so-b">Para o painel aparecer com os vossos nomes.</span></p>
 <div class="campos">
 <label>Nome de um
               <input autocomplete="off" id="nome1" type="text"/>
@@ -1226,7 +1226,12 @@ if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementBy
 </div>
 <script>
 (function () {
-  var estado = { passo: 1, convidados: '', cerimonia: '', preocupacao: '' };
+  /* Teste A/B (7/12/2026): na versao B comeca pelas perguntas de tocar (convidados, cerimonia,
+     preocupacao), depois a data e os nomes no fim; cada toque avanca sozinho. Na A fica tudo igual. */
+  var versaoB = window.WEDPAL_VERSAO === 'b';
+  var ordem = versaoB ? [3, 4, 5, 2, 1] : [1, 2, 3, 4, 5];
+  var estado = { idx: 0, convidados: '', cerimonia: '', preocupacao: '' };
+  function atual() { return ordem[estado.idx]; }
 
   var faixas = { ate50: 'até 50', m50a100: '50 a 100', m100a150: '100 a 150', mais150: 'mais de 150' };
 
@@ -1254,11 +1259,11 @@ if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementBy
     var passos = document.querySelectorAll('.passo');
     for (var i = 0; i < passos.length; i++) {
       var n = parseInt(passos[i].getAttribute('data-passo'), 10);
-      passos[i].classList.toggle('escondido', n !== estado.passo);
+      passos[i].classList.toggle('escondido', n !== atual());
     }
-    $('num-passo').textContent = estado.passo;
-    $('avancar').textContent = estado.passo === 5 ? 'Ver o nosso painel' : 'Continuar';
-    $('voltar').classList.toggle('escondido', estado.passo === 1);
+    $('num-passo').textContent = estado.idx + 1;
+    $('avancar').textContent = estado.idx === ordem.length - 1 ? 'Ver o nosso painel' : 'Continuar';
+    $('voltar').classList.toggle('escondido', estado.idx === 0);
     limparErro();
   }
 
@@ -1344,6 +1349,10 @@ if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementBy
         alvo.classList.add('activa');
         estado[campo] = alvo.getAttribute('data-valor');
         limparErro();
+        if (versaoB && estado.idx < ordem.length - 1) {
+          var naquele = estado.idx;
+          setTimeout(function () { if (estado.idx === naquele) { $('avancar').click(); } }, 300);
+        }
       });
     })(grupos[g]);
   }
@@ -1354,32 +1363,33 @@ if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementBy
   $('nome2').addEventListener('input', limparErro);
 
   $('avancar').addEventListener('click', function () {
-    if (estado.passo === 1 && (!$('nome1').value.trim() || !$('nome2').value.trim())) {
+    var p = atual();
+    if (p === 1 && (!$('nome1').value.trim() || !$('nome2').value.trim())) {
       erro('Escrevam os dois nomes para continuar.');
       return;
     }
-    if (estado.passo === 2 && !$('data').value && !$('sem-data').checked) {
+    if (p === 2 && !$('data').value && !$('sem-data').checked) {
       erro('Escolham a data ou marquem «Ainda não temos data».');
       return;
     }
-    if (estado.passo === 3 && !estado.convidados) { erro('Escolham uma das opções.'); return; }
-    if (estado.passo === 4 && !estado.cerimonia) { erro('Escolham uma das opções.'); return; }
-    if (estado.passo === 5) {
-      if (!estado.preocupacao) { erro('Escolham uma das opções.'); return; }
+    if (p === 3 && !estado.convidados) { erro('Escolham uma das opções.'); return; }
+    if (p === 4 && !estado.cerimonia) { erro('Escolham uma das opções.'); return; }
+    if (p === 5 && !estado.preocupacao) { erro('Escolham uma das opções.'); return; }
+    if (estado.idx === ordem.length - 1) {
       mostrarResultado();
       return;
     }
-    estado.passo = estado.passo + 1;
+    estado.idx = estado.idx + 1;
     mostrarPasso();
   });
 
   $('voltar').addEventListener('click', function () {
-    estado.passo = Math.max(1, estado.passo - 1);
+    estado.idx = Math.max(0, estado.idx - 1);
     mostrarPasso();
   });
 
   $('recomecar').addEventListener('click', function () {
-    estado = { passo: 1, convidados: '', cerimonia: '', preocupacao: '' };
+    estado = { idx: 0, convidados: '', cerimonia: '', preocupacao: '' };
     $('nome1').value = '';
     $('nome2').value = '';
     $('data').value = '';
