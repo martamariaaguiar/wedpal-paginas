@@ -309,6 +309,18 @@
     border: 1px solid var(--linen-dark);
     display: block;
   }
+  /* Convites digitais (rascunho 10/12/2026): imagem à esquerda no computador */
+  .convites { background: var(--linen); }
+  .convites .wrap { display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: clamp(32px, 5vw, 56px); align-items: center; }
+  .convites-texto { flex: 1 1 400px; min-width: 0; }
+  .convites-imagem { flex: 0 1 430px; min-width: 0; margin: 0 auto; display: flex; gap: 18px; align-items: flex-start; }
+  .convites-imagem figure { margin: 0; flex: 1 1 0; min-width: 0; }
+  .convites-imagem figure + figure { margin-top: 36px; }
+  .convites-imagem img { width: 100%; height: auto; display: block; border-radius: 26px; border: 7px solid #26231F; box-shadow: 0 14px 34px rgba(60, 45, 30, 0.16); }
+  .convites-imagem figcaption { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: var(--brown-heading); line-height: 1.35; }
+  .convites-imagem figcaption span { display: block; font-weight: 400; color: var(--brown-muted); }
+  .convites .ver-precos { margin: 26px 0 0; }
+  @media (max-width: 700px) { .convites-imagem { flex-basis: 100%; gap: 14px; } .convites-imagem img { border-width: 5px; border-radius: 20px; } }
   .lista-limpa { margin: 0; padding: 0; list-style: none; font-size: 16px; }
   .lista-limpa li { display: flex; gap: 12px; margin-bottom: 14px; }
   .lista-limpa li:last-child { margin-bottom: 0; }
@@ -906,6 +918,7 @@
 <p class="para">Para organizar o casamento e para o próprio dia</p>
 <ul class="lista">
 <li class="mais">Tudo o que está no Essencial, mais:</li>
+<li><span aria-hidden="true" class="check">✓</span>Convites digitais com confirmação, em 6 modelos</li>
 <li><span aria-hidden="true" class="check">✓</span>Mesas e lugares, a planta da sala</li>
 <li><span aria-hidden="true" class="check">✓</span>Guião do dia, hora a hora, com o Modo Dia</li>
 <li><span aria-hidden="true" class="check">✓</span>Menu e música para o DJ</li>
@@ -920,6 +933,7 @@
 <p class="para">Para organizar o casamento</p>
 <ul class="lista">
 <li><span aria-hidden="true" class="check">✓</span>Convidados e confirmações online</li>
+<li><span aria-hidden="true" class="check">✓</span>Save the date digital</li>
 <li><span aria-hidden="true" class="check">✓</span>Fornecedores, com propostas e comparação</li>
 <li><span aria-hidden="true" class="check">✓</span>Orçamento e pagamentos</li>
 <li><span aria-hidden="true" class="check">✓</span>Tarefas e agenda</li>
@@ -931,7 +945,7 @@
 </div>
 <div class="so-tel">
 <p class="rotulo" style="margin:30px 0 4px">Lado a lado</p>
-<table class="compacta"><thead><tr><th>O que inclui</th><th><b>Completo</b><span id="bw-tabela">59 €</span></th><th><b>Essencial</b>29 €</th></tr></thead><tbody><tr class=""><td>Convidados e confirmações online</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Fornecedores e propostas</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Orçamento e pagamentos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Tarefas e agenda</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Arquivo de contratos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Inspirações</td><td class="c">✓</td><td class="e">✓</td></tr><tr class="dif"><td>Planta das mesas</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Guião do dia e Modo Dia</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Menu e música para o DJ</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Presentes e galeria por QR</td><td class="c">✓</td><td class="n">·</td></tr></tbody></table>
+<table class="compacta"><thead><tr><th>O que inclui</th><th><b>Completo</b><span id="bw-tabela">59 €</span></th><th><b>Essencial</b>29 €</th></tr></thead><tbody><tr class=""><td>Convidados e confirmações online</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Save the date digital</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Fornecedores e propostas</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Orçamento e pagamentos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Tarefas e agenda</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Arquivo de contratos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Inspirações</td><td class="c">✓</td><td class="e">✓</td></tr><tr class="dif"><td>Convites digitais (6 modelos)</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Planta das mesas</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Guião do dia e Modo Dia</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Menu e música para o DJ</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Presentes e galeria por QR</td><td class="c">✓</td><td class="n">·</td></tr></tbody></table>
 </div>
 
 <div class="tabela-caixa">
@@ -946,6 +960,11 @@
 <tbody>
 <tr>
 <td><span class="modulo-nome">Convidados e confirmações online</span><span class="modulo-desc">Cada convidado responde pelo telemóvel e a vossa lista actualiza-se sozinha.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Save the date digital</span><span class="modulo-desc">Anunciam a data a toda a gente com um link, muito antes do convite, no mesmo modelo.</span></td>
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 </tr>
@@ -975,6 +994,11 @@
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 </tr>
 <tr>
+<td><span class="modulo-nome">Convites digitais</span><span class="modulo-desc">Seis modelos, na vossa cor. O convidado abre o convite, confirma, e a resposta entra sozinha na vossa lista.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
 <td><span class="modulo-nome">Mesas e lugares, a planta da sala</span><span class="modulo-desc">Arrastam as mesas e os convidados com o dedo, até a sala ficar fechada.</span></td>
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 <td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
@@ -1000,7 +1024,7 @@
 <p style="margin: 22px 0 0; font-size: 15px; color: var(--brown-muted)">Pagamento único · IVA incluído · acesso até depois do casamento</p>
 <div class="escolher">
 <p>Qual escolher?</p>
-<p>Se vão precisar da planta das mesas ou do guião do dia, levem já o Completo. Se ainda estão no início, o Essencial chega.</p>
+<p>Se vão querer os convites digitais, a planta das mesas ou o guião do dia, levem já o Completo. Se ainda estão no início, o Essencial chega.</p>
 <p>Podem começar pelo Essencial e passar para o Completo mais tarde por <strong>39 €</strong>, sem perder nada do que já fizeram.</p>
 </div>
 <p style="margin: 22px 0 0; font-size: 16px">Nas duas versões: os dados guardados em qualquer dispositivo, todas as actualizações incluídas e suporte por email em menos de 24 horas.</p>
@@ -1115,6 +1139,25 @@
 if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementById('demo'), v = document.getElementById('video'); if (d && v) { v.parentNode.insertBefore(d, v); } })(); }
 </script>
 <!-- Para os convidados -->
+<!-- Convites digitais (10/12/2026). Ecrãs recortados do vídeo da Marta de 10/12 (casamento de exemplo Carolina e Tiago). -->
+<section class="convites seccao" id="convites">
+<div class="wrap">
+<div class="convites-texto">
+<p class="rotulo">Novo · Convites digitais</p>
+<h2>O vosso convite, no telemóvel de cada convidado</h2>
+<p style="margin: 0 0 24px">Escolhem um de seis modelos e a cor. Cada convidado recebe o seu link, abre o envelope, vê os locais com mapa e o programa do dia, e confirma logo ali. A resposta entra sozinha na vossa lista, sem andarem a perguntar um a um «então, vens?».</p>
+<ul class="lista-limpa">
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Save the date.</strong> Anunciam a data muito antes do convite, no mesmo modelo. Está nas duas versões.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Convite com confirmação.</strong> Seis modelos, envelope a abrir, locais com mapa e o programa do dia. Está no Completo.</span></li>
+</ul>
+<p class="ver-precos"><a class="btn-linha" href="#precos">Ver planos</a></p>
+</div>
+<div class="convites-imagem">
+<figure><img alt="Save the date do WedPal no telemóvel: Carolina e Tiago, sábado, 12 de junho de 2027, Sintra" height="756" loading="lazy" src="/img/convites/save-the-date-pt.webp" width="348"/><figcaption>Save the date<span>Nas duas versões</span></figcaption></figure>
+<figure><img alt="Convite do WedPal com a confirmação de presença: Contamos contigo? Vou! Não vou poder" height="780" loading="lazy" src="/img/convites/convite-confirmar-pt.webp" width="366"/><figcaption>Convite com confirmação<span>No Completo</span></figcaption></figure>
+</div>
+</div>
+</section>
 <section class="convidados seccao">
 <div class="wrap">
 <div class="convidados-texto">
@@ -1179,7 +1222,7 @@ if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementBy
 </details>
 <details>
 <summary>Qual é a diferença entre o Essencial e o Completo?</summary>
-<p>O Essencial tem o que precisam para organizar: convidados e confirmações, fornecedores, orçamento, tarefas, agenda, arquivo e inspirações. O Completo junta o que se usa na recta final e no próprio dia: planta das mesas, menu, guião do dia com o Modo Dia, música, presentes e galeria de fotografias.</p>
+<p>O Essencial tem o que precisam para organizar: convidados e confirmações, save the date, fornecedores, orçamento, tarefas, agenda, arquivo e inspirações. O Completo junta os convites digitais e o que se usa na recta final e no próprio dia: planta das mesas, menu, guião do dia com o Modo Dia, música, presentes e galeria de fotografias.</p>
 </details>
 <details>
 <summary>Podemos usar no telemóvel?</summary>
