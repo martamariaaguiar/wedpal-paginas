@@ -309,6 +309,15 @@
     border: 1px solid var(--linen-dark);
     display: block;
   }
+  /* Convites digitais (rascunho 10/12/2026): imagem à esquerda no computador */
+  .convites { background: var(--linen); }
+  .convites .wrap { display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: clamp(32px, 5vw, 56px); align-items: center; }
+  .convites-texto { flex: 1 1 400px; min-width: 0; }
+  .convites-imagem { flex: 0 1 300px; min-width: 0; margin: 0 auto; }
+  .convites-imagem img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linen-dark); display: block; }
+  .convites-ecra-falta { aspect-ratio: 9 / 17; border: 2px dashed var(--sage); border-radius: 28px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--sage-deep); font-size: 15px; background: var(--sage-pale); }
+  .convites .ver-precos { margin: 26px 0 0; }
+  @media (max-width: 700px) { .convites-imagem { flex-basis: 62%; } }
   .lista-limpa { margin: 0; padding: 0; list-style: none; font-size: 16px; }
   .lista-limpa li { display: flex; gap: 12px; margin-bottom: 14px; }
   .lista-limpa li:last-child { margin-bottom: 0; }
@@ -1127,6 +1136,25 @@
 if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementById('demo'), v = document.getElementById('video'); if (d && v) { v.parentNode.insertBefore(d, v); } })(); }
 </script>
 <!-- Para os convidados -->
+<!-- Convites digitais (rascunho 10/12/2026). ANTES DE PUBLICAR: trocar o bloco convites-ecra-falta pela imagem real
+     <img alt="Convite digital do WedPal aberto no telemóvel de um convidado" src="/img/convites/convite-pt.webp"/> -->
+<section class="convites seccao" id="convites">
+<div class="wrap">
+<div class="convites-texto">
+<p class="rotulo">Novo · Convites digitais</p>
+<h2>O vosso convite, no telemóvel de cada convidado</h2>
+<p style="margin: 0 0 24px">Escolhem um de seis modelos e mudam as cores e a letra. Cada convidado recebe o seu link, abre o convite e confirma logo ali. A resposta entra sozinha na vossa lista, sem andarem a perguntar um a um «então, vens?».</p>
+<ul class="lista-limpa">
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Save the date.</strong> Anunciam a data muito antes do convite. Está nas duas versões.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Convite com confirmação.</strong> Seis modelos, com as vossas cores e letra. Está no Completo.</span></li>
+</ul>
+<p class="ver-precos"><a class="btn-linha" href="#precos">Ver os preços</a></p>
+</div>
+<div class="convites-imagem">
+<div class="convites-ecra-falta">Aqui entra o ecrã real de um convite aberto no telemóvel (a Marta envia)</div>
+</div>
+</div>
+</section>
 <section class="convidados seccao">
 <div class="wrap">
 <div class="convidados-texto">
@@ -1134,7 +1162,6 @@ if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementBy
 <h2>Os vossos convidados também vão gostar</h2>
 <p style="margin: 0 0 24px">Cada convidado recebe um link pessoal. Abre no telemóvel, sem instalar nada nem criar conta, e tudo o que fizer chega directo ao vosso <em>WedPal</em>.</p>
 <ul class="lista-limpa">
-<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Save the date e convite.</strong> Recebem-nos no telemóvel e, no convite, confirmam logo ali.</span></li>
 <li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Confirmação de presença.</strong> Dizem se vão, se levam acompanhante e o que não podem comer.</span></li>
 <li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Pedidos de música.</strong> Vocês recebem a lista toda junta e passam-na ao DJ.</span></li>
 <li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Lista de presentes.</strong> Vêem o que falta e reservam, para não chegarem três torradeiras iguais.</span></li>
