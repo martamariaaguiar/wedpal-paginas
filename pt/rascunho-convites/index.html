@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta content="noindex, nofollow" name="robots"/>
+<script>/* Pré-visualização para a Marta: nunca mede (modo interno) */ try { localStorage.setItem("wedpal_interno", "1"); } catch (e) {}</script>
+<!-- A lingua do checkout passa agora no link de compra (?lang=pt), ver o
+     script «Origem e lingua ate ao checkout» no fim da pagina. -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<title>WedPal · organizem o vosso casamento num só sítio</title>
+<!--
+  WedPal · página de vendas em português.
+  Desde 28 nov 2026 vive em https://lp.wedpal.martaaguiarcosta.com/pt/ (projecto
+  martamariaaguiar/wedpal-paginas, GitHub Pages). Antes vivia na app, em /pt/.
+  LER O README.md ANTES DE MEXER: regras de links, origem (UTM) e formulários.
+
+  Página estática, servida a partir de public/pt/index.html. Vive em /pt porque
+  é o endereço que os anúncios usam: assim não há salto de endereço nenhum entre
+  o clique no anúncio e a página.
+
+  Mede com o Google Analytics, o Pixel da Meta e o Clarity (projecto ywi5qphnar,
+  o mesmo do resto do site). Eventos próprios: DemoIniciada, DemoConcluida,
+  DemoQueroComprar, PrecosAVista e checkout_clique.
+  Não faz parte da app React: é HTML próprio, com as imagens e as folhas de estilo
+  do mesmo domínio.
+
+  Os botões de compra vão para /#pagamento/<plano>, que é a página de pagamento
+  da app (config.checkoutNaPagina = true).
+
+  Regras de copy: nunca «sem mensalidades», nunca comparação de preço com wedding
+  planner, nenhum travessão.
+-->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --sage: #7C9A8B;
+    --sage-light: #A8C4B8;
+    --sage-pale: #EBF2EE;
+    --sage-deep: #4D6B5A;
+    --sage-deeper: #3E5748;
+    --linen: #FAF8F5;
+    --linen-warm: #F0EAE2;
+    --linen-dark: #E0D5C8;
+    --linen-darker: #C8BAA8;
+    --brown-heading: #2C2416;
+    --brown-body: #5A4A3A;
+    --brown-muted: #6B5B49;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--linen);
+    color: var(--brown-body);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  a { color: var(--sage-deep); }
+  a:hover { color: var(--sage-deeper); }
+
+  em { font-style: italic; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: clamp(20px, 4vw, 40px);
+    padding-right: clamp(20px, 4vw, 40px);
+  }
+
+  .seccao { padding: clamp(44px, 6vw, 80px) 0; }
+
+  .rotulo {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+  }
+
+  h1, h2, h3 { color: var(--brown-heading); }
+
+  h1 {
+    margin: 0 0 22px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(34px, 4.6vw, 56px);
+    line-height: 1.1;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.15;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--sage-deep);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 17px 32px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn:hover { background: var(--sage-deeper); color: #FFFFFF; }
+
+  .btn-linha {
+    display: inline-block;
+    background: transparent;
+    color: var(--sage-deep);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 28px;
+    border: 1.5px solid var(--sage-deep);
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-linha:hover { background: var(--sage-pale); color: var(--sage-deep); }
+
+  .btn-texto {
+    background: none;
+    border: none;
+    color: var(--brown-body);
+    font-family: inherit;
+    font-size: 16px;
+    padding: 15px 18px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .check { color: var(--sage-deep); font-weight: 700; }
+
+  /* Topo */
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--linen-dark);
+  }
+  .topo .wrap {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .topo img { height: 68px; width: auto; }
+  .entrar {
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 9px 18px;
+    border: 1px solid var(--linen-darker);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .hero .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .hero-texto { flex: 1 1 440px; min-width: 0; }
+  .hero-imagem { flex: 1 1 400px; min-width: 0; }
+  .hero-imagem img { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .hero-sub { margin: 0 0 30px; font-size: clamp(17px, 1.4vw, 20px); max-width: 30em; }
+  .hero-nota { margin: 14px 0 0; font-size: 14px; color: var(--brown-muted); }
+  .selos {
+    margin: 34px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-size: 15px;
+  }
+  .selos span { display: flex; align-items: center; gap: 8px; }
+  .autora { margin: 20px 0 0; display: flex; align-items: center; gap: 14px; }
+  .autora img {
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    object-fit: cover;
+    object-position: 50% 0%;
+    background: #CEC0A6;
+    flex: none;
+  }
+  .autora p { margin: 0; font-size: 15px; }
+
+  .faixa-campanha {
+    background: var(--brown-heading);
+    color: var(--linen-warm);
+    text-align: center;
+    padding: 16px clamp(20px, 4vw, 40px);
+    font-size: 16px;
+  }
+
+  /* Demonstração */
+  .demo { background: var(--sage-pale); }
+  .demo-cartao {
+    background: var(--linen);
+    border: 1px solid #D7E3DB;
+    border-radius: 16px;
+    padding: clamp(24px, 3.4vw, 40px);
+    max-width: 720px;
+  }
+  .demo h3 { margin: 0 0 8px; font-size: 22px; }
+  .demo-ajuda { margin: 0 0 20px; font-size: 15px; color: var(--brown-muted); }
+  .campos { display: flex; flex-wrap: wrap; gap: 14px; }
+  .campos label { flex: 1 1 200px; min-width: 0; font-size: 14px; font-weight: 500; }
+  input[type="text"], input[type="date"] {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--brown-heading);
+    background: #FFFFFF;
+    border: 1px solid var(--linen-darker);
+    border-radius: 10px;
+  }
+  input[type="date"] { width: auto; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .opcao {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    background: #FFFFFF;
+    color: var(--brown-heading);
+    border: 1.5px solid var(--linen-darker);
+  }
+  .opcao:hover { border-color: var(--sage); }
+  .opcao.activa {
+    background: var(--sage-deep);
+    color: #FFFFFF;
+    border-color: var(--sage-deep);
+    font-weight: 600;
+  }
+  .erro { margin: 20px 0 0; font-size: 15px; color: #9A3B2F; }
+  .demo-accoes { margin: 30px 0 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .sem-data { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 16px; }
+  .sem-data input { width: 20px; height: 20px; }
+
+  .painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .painel-bloco {
+    background: #FFFFFF;
+    border: 1px solid var(--linen-dark);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .painel-bloco.dica { background: var(--linen-warm); }
+  .painel-rotulo {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+  }
+  .painel-bloco.dica .painel-rotulo { color: #8A6A4D; }
+  .painel-bloco ul { margin: 0; padding-left: 20px; font-size: 15px; }
+  .painel-bloco li { margin-bottom: 6px; }
+  .assinatura { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; }
+
+  /* Ecrãs */
+  .grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .grelha img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--linen-dark);
+    display: block;
+  }
+  .grelha p { margin: 14px 0 0; font-size: 15px; }
+
+  /* Convidados */
+  .convidados { background: var(--linen-warm); }
+  .convidados .wrap { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 56px); align-items: center; }
+  .convidados-texto { flex: 1 1 400px; min-width: 0; }
+  .convidados-imagem { flex: 0 1 300px; min-width: 0; }
+  .convidados-imagem img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--linen-dark);
+    display: block;
+  }
+  /* Convites digitais (rascunho 10/12/2026): imagem à esquerda no computador */
+  .convites { background: var(--linen); }
+  .convites .wrap { display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: clamp(32px, 5vw, 56px); align-items: center; }
+  .convites-texto { flex: 1 1 400px; min-width: 0; }
+  .convites-imagem { flex: 0 1 430px; min-width: 0; margin: 0 auto; display: flex; gap: 18px; align-items: flex-start; }
+  .convites-imagem figure { margin: 0; flex: 1 1 0; min-width: 0; }
+  .convites-imagem figure + figure { margin-top: 36px; }
+  .convites-imagem img { width: 100%; height: auto; display: block; border-radius: 26px; border: 7px solid #26231F; box-shadow: 0 14px 34px rgba(60, 45, 30, 0.16); }
+  .convites-imagem figcaption { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: var(--brown-heading); line-height: 1.35; }
+  .convites-imagem figcaption span { display: block; font-weight: 400; color: var(--brown-muted); }
+  .convites .ver-precos { margin: 26px 0 0; }
+  @media (max-width: 700px) { .convites-imagem { flex-basis: 100%; gap: 14px; } .convites-imagem img { border-width: 5px; border-radius: 20px; } }
+  .lista-limpa { margin: 0; padding: 0; list-style: none; font-size: 16px; }
+  .lista-limpa li { display: flex; gap: 12px; margin-bottom: 14px; }
+  .lista-limpa li:last-child { margin-bottom: 0; }
+
+  /* Quem o fez */
+  .autoria .wrap { display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 56px); align-items: center; }
+  .autoria-imagem { flex: 0 1 280px; min-width: 0; }
+  .autoria-imagem img { width: 100%; height: auto; border-radius: 14px; display: block; }
+  .autoria-texto { flex: 1 1 420px; min-width: 0; }
+  .frase-grande {
+    margin: 0 0 18px;
+    font-size: clamp(19px, 1.8vw, 23px);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    color: var(--brown-heading);
+    line-height: 1.4;
+  }
+
+  /* Testemunhos */
+  .testemunhos { background: var(--sage-pale); }
+  .testemunho {
+    background: var(--linen);
+    border: 1px solid #D7E3DB;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .testemunho p:first-child { margin: 0 0 16px; font-size: 16px; }
+  .testemunho p:last-child { margin: 0; font-size: 14px; color: var(--brown-muted); }
+  /* Quatro testemunhos em duas filas de dois: com a grelha geral, o quarto
+     ficava sozinho numa fila em ecrãs médios. (18 nov 2026) */
+  .grelha--testemunhos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .grelha--testemunhos { grid-template-columns: 1fr; } }
+  /* O testemunho da Júlia (23 nov 2026), comprido e o mais forte: em destaque,
+     com a largura das duas colunas, por cima dos outros. */
+  .testemunho--destaque { grid-column: 1 / -1; border-color: var(--sage, #7C9A8B); }
+  .testemunho--destaque p:first-child { font-size: 17px; line-height: 1.65; }
+
+  /* Preços */
+  .planos { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+  .plano {
+    flex: 1 1 300px;
+    min-width: 0;
+    background: var(--linen);
+    border: 1px solid var(--linen-dark);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .plano.destaque { background: #FFFFFF; border: 2px solid var(--sage-deep); }
+  .plano .nome {
+    margin: 0 0 6px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--brown-heading);
+  }
+  .plano .valor { margin: 0 0 6px; font-size: 40px; font-weight: 700; color: var(--brown-heading); }
+  .plano .para { margin: 0 0 22px; font-size: 15px; color: var(--brown-muted); }
+  .plano .btn, .plano .btn-linha { display: block; }
+  .selo-escolhido {
+    margin: 0 0 14px;
+    display: inline-block;
+    background: var(--sage-deep);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .tabela-caixa { margin: 28px 0 0; overflow-x: auto; }
+  table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px; }
+  th {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--linen-dark);
+    font-size: 14px;
+    color: var(--brown-muted);
+    font-weight: 500;
+  }
+  th:first-child { text-align: left; }
+  th + th { text-align: center; width: 110px; }
+  td { padding: 13px 10px; border-bottom: 1px solid var(--linen-warm); }
+  td + td { text-align: center; font-weight: 700; }
+  .sim { color: var(--sage-deep); }
+  .nao { color: var(--linen-darker); }
+  .modulo-nome { display: block; color: var(--brown-heading); font-weight: 500; }
+  .modulo-desc { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--brown-muted); }
+  .escolher {
+    margin: 24px 0 0;
+    background: var(--sage-pale);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .escolher p { margin: 0 0 10px; font-size: 16px; }
+  .escolher p:first-child { font-weight: 600; color: var(--brown-heading); }
+  .escolher p:last-child { margin: 0; }
+  .garantia { margin: 18px 0 0; display: flex; align-items: flex-start; gap: 10px; font-size: 16px; }
+  .pagamentos { margin: 18px 0 0; font-size: 15px; color: var(--brown-muted); }
+
+  /* FAQ */
+  .faq { background: var(--linen-warm); }
+  .faq .wrap { max-width: 820px; }
+  details { border-bottom: 1px solid var(--linen-dark); padding: 18px 0; }
+  details:last-of-type { border-bottom: none; }
+  summary { font-size: 17px; font-weight: 600; color: var(--brown-heading); cursor: pointer; }
+  details p { margin: 14px 0 0; font-size: 16px; }
+
+  /* Partilha */
+  .partilha { text-align: center; padding: clamp(40px, 5vw, 64px) 0; }
+  .partilha .wrap { max-width: 640px; }
+  .partilha h2 { font-size: clamp(24px, 2.6vw, 32px); margin-bottom: 12px; }
+
+  /* Rodapé */
+  .rodape { border-top: 1px solid var(--linen-dark); padding: 28px 0; }
+  .rodape .wrap { font-size: 14px; color: var(--brown-muted); text-align: center; }
+
+  /* Barra fixa */
+  .barra {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    background: rgba(44, 36, 22, 0.96);
+    color: var(--linen-warm);
+    padding: 12px 0;
+  }
+  .barra .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .barra p { margin: 0; }
+  .barra .preco { font-size: 17px; font-weight: 600; }
+  .barra .detalhe { font-size: 13px; color: var(--linen-darker); }
+  .barra a {
+    background: var(--linen);
+    color: var(--brown-heading);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 13px 26px;
+    border-radius: 999px;
+  }
+
+  .escondido { display: none; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .topo img { height: 52px; }
+    .seccao { padding: 40px 0; }
+    .plano { padding: 22px; }
+  }
+
+  /* ===== Desconto para convidados (Claude, 25/11/2026) =====
+     Quem chega do rodape das paginas dos convidados (RSVP, presentes, mesa,
+     galeria) traz ?promo=CONVIDADO10. A pagina antiga avisava; esta nao dizia
+     nada, e o convidado nao via o desconto que o rodape lhe prometia. */
+  .faixa-convidado { background:var(--sage-pale, #EBF2EE); color:var(--brown-body, #5A4A3A); text-align:center;
+    padding:12px clamp(16px,4vw,40px); font-size:15px; line-height:1.5; border-bottom:1px solid #A8C4B8; }
+  .faixa-convidado[hidden] { display:none; }
+  .preco-convidado { margin:-4px 0 10px; font-size:14px; color:#4D6B5A; }
+  .preco-convidado[hidden] { display:none; }
+  .faixa-convidado b { color:var(--brown-heading, #2C2416); }
+  /* ===== Black Week 2026 (21 a 29 nov), Claude 18/11 =====
+     Liga e desliga sozinha pelas datas (script no fim da pagina). Oferta:
+     Completo a 29 \u20ac em vez de 59 \u20ac. Ensaio antes do dia 21: ?bw=<codigo>. */
+  .faixa-bw { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 18px;
+    background:#1E1A14; color:var(--linen); text-align:center; padding:14px clamp(16px,4vw,40px); line-height:1.4; }
+  .faixa-bw[hidden] { display:none; }
+  .faixa-bw__titulo { font-size:22px; font-weight:600; letter-spacing:.28em; margin-right:-.28em; }
+  .faixa-bw__texto { font-size:15px; color:var(--linen-dark); max-width:520px; }
+  .faixa-bw__texto b { color:var(--linen); }
+  .faixa-bw__accoes { display:inline-flex; align-items:center; gap:10px; }
+  .faixa-bw__contagem { font-size:14px; font-variant-numeric:tabular-nums; border:1px solid #5A4A3A; border-radius:6px; padding:4px 10px; white-space:nowrap; }
+  .faixa-bw__botao { background:var(--linen); color:#1E1A14; text-decoration:none; font-size:14px; font-weight:600; border-radius:999px; padding:8px 16px; white-space:nowrap; }
+  @media (max-width: 640px) {
+    .faixa-bw__titulo { font-size:18px; flex-basis:100%; }
+    .faixa-bw__texto { font-size:14px; flex-basis:100%; }
+  }
+  .bw .plano.destaque { border-color:#1E1A14; }
+  .bw .selo-escolhido.selo-bw { background:#1E1A14; color:var(--linen); letter-spacing:.14em; text-transform:uppercase; font-size:12px; }
+  .valor-antigo { font-size:22px; font-weight:500; color:var(--brown-muted); margin-right:10px; }
+  .bw-ate { margin:0 0 14px; display:inline-block; background:#1E1A14; color:var(--linen); font-size:13px; font-weight:600; border-radius:6px; padding:5px 10px; }
+  .bw-ate[hidden], .bw-nota[hidden] { display:none; }
+  .aviso-bw { position:fixed; inset:0; z-index:100; background:rgba(30,26,20,.55); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .aviso-bw[hidden] { display:none; }
+  .aviso-bw__caixa { position:relative; background:var(--linen); border-radius:16px; max-width:440px; width:100%; padding:28px 24px 22px; text-align:center; box-shadow:0 20px 50px rgba(30,26,20,.3); }
+  .aviso-bw__selo { display:inline-block; background:#1E1A14; color:var(--linen); font-size:12px; font-weight:600; letter-spacing:.14em; border-radius:999px; padding:5px 12px; margin:0 0 14px; }
+  .aviso-bw__titulo { margin:0 0 10px; font-family:'Cormorant Garamond', Georgia, serif; font-style:italic; font-size:28px; line-height:1.2; color:var(--brown-heading); }
+  .aviso-bw__texto { margin:0 0 20px; font-size:15px; color:var(--brown-body); }
+  .aviso-bw .btn { display:block; font-size:16px; padding:15px 20px; }
+  .aviso-bw__continuar { display:inline-block; margin-top:14px; font-size:14px; color:var(--brown-muted); text-decoration:underline; }
+  .aviso-bw__fechar { position:absolute; top:10px; right:12px; background:none; border:0; font-size:26px; line-height:1; color:var(--brown-muted); cursor:pointer; }
+  .bw-nota { margin:0 0 14px; font-size:14px; font-weight:600; color:var(--sage-deep); background:var(--sage-pale); border-radius:8px; padding:8px 12px; }
+
+  /* ===== Alteracoes do Claude (12/11) ===== */
+  .telefone { max-width:270px; margin:0 auto; border:10px solid #2C2416; border-radius:34px; overflow:hidden; box-shadow:0 22px 44px rgba(44,36,22,.22); background:#fff; }
+  .telefone img { display:block; width:100%; height:auto; }
+  .hero .autora { margin:18px 0 0; }
+  .dores { background: var(--linen-warm); }
+  .dores ul { list-style:none; margin:0; padding:0; max-width:46em; }
+  .dores li { display:flex; gap:12px; margin-bottom:14px; font-size:16px; }
+  .dores li .x { color:#B5654F; font-weight:700; }
+  .dores .saida { margin:18px 0 0; font-weight:600; color:var(--brown-heading); }
+  .dica-deslizar { display:none; margin:10px 0 0; font-size:14px; color:var(--brown-muted); }
+  .barra { position:fixed !important; left:0; right:0; bottom:0; transform:translateY(110%); transition:transform .25s ease; }
+  .barra.visivel { transform:none; }
+  .rodape { padding-bottom:110px; }
+  @media (max-width: 640px) {
+    .grelha.deslizar { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding-bottom:8px; }
+    .grelha.deslizar > div { flex:0 0 72%; scroll-snap-align:start; }
+    .dica-deslizar { display:block; }
+    .hero.seccao { padding-top:26px; }
+    .hero .selos { margin-top:20px; }
+    .telefone { max-width:190px; border-width:8px; border-radius:26px; }
+  }
+  @media (max-width: 640px) {
+    .autoria .wrap { flex-wrap:nowrap; align-items:flex-start; gap:16px; }
+    .autoria-imagem { flex:0 0 108px; }
+    .autoria-imagem img { height:140px; object-fit:cover; object-position:50% 15%; border-radius:12px; }
+    .autoria-texto { flex:1 1 auto; }
+    .autoria .frase-grande { font-size:18px; }
+  }
+
+  /* ===== v4: topo A e preço A (Claude 12/11) ===== */
+  .so-tel { display:none; }
+  .titulo-grid { display:block; }
+  .tel-mini { border:6px solid #2C2416; border-radius:20px; overflow:hidden; background:#fff; box-shadow:0 12px 26px rgba(44,36,22,.22); transform:rotate(3deg); margin-top:4px; }
+  .tel-mini img { display:block; width:100%; height:auto; }
+  .plano .lista { list-style:none; margin:0 0 20px; padding:0; font-size:15px; }
+  .plano .lista li { display:flex; gap:10px; margin-bottom:7px; line-height:1.4; }
+  .plano .lista li .check { flex:none; }
+  .plano .lista .mais { font-weight:600; color:var(--brown-heading); margin-bottom:9px; }
+  .compacta { width:100%; min-width:0; border-collapse:collapse; font-size:14.5px; margin-top:6px; }
+  .compacta th { padding:10px 4px; font-size:13px; color:var(--brown-muted); font-weight:500; text-align:center; vertical-align:bottom; }
+  .compacta th:first-child { text-align:left; }
+  .compacta th b { display:block; font-size:16px; color:var(--brown-heading); }
+  .compacta td { padding:9px 4px; border-bottom:1px solid var(--linen-warm); }
+  .compacta td + td { text-align:center; width:76px; font-weight:700; }
+  .compacta td.c { background:var(--sage-pale); color:var(--sage-deep); }
+  .compacta td.e { color:var(--sage-deep); }
+  .compacta td.n { color:var(--linen-darker); font-weight:400; }
+  .compacta tr.dif td:first-child { font-weight:600; color:var(--brown-heading); }
+  @media (max-width: 640px) {
+    .so-tel { display:block; }
+    .titulo-grid { display:grid; grid-template-columns:1fr 118px; gap:14px; align-items:start; }
+    .titulo-grid h1 { font-size:30px; }
+    .hero-imagem { display:none; }
+    .tabela-caixa { display:none; }
+  }
+
+
+  /* As secções com âncora param abaixo da barra do logótipo, que é fixa */
+  #demo, #precos { scroll-margin-top: 104px; }
+
+  /* Aviso de cookies, igual ao do resto do site */
+  .cookie-banner[hidden] { display: none !important; }
+  .cookie-banner {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: #2C2416; color: #F0EAE2; padding: 14px clamp(16px, 4vw, 40px);
+    display: flex; flex-wrap: wrap; gap: 12px 24px;
+    align-items: center; justify-content: center; font-size: 14px;
+  }
+  .cookie-banner p { margin: 0; }
+  .cookie-banner a { color: #F0EAE2; }
+  .cookie-banner__accoes { display: flex; gap: 10px; }
+  .cookie-banner button {
+    font-family: inherit; font-size: 14px; padding: 9px 20px;
+    border-radius: 999px; cursor: pointer; border: 1px solid #C8BAA8;
+    background: transparent; color: #F0EAE2;
+  }
+  .cookie-banner button.aceitar { background: #FAF8F5; color: #2C2416; border-color: #FAF8F5; font-weight: 600; }
+
+  @media (max-width: 640px) {
+    #demo, #precos { scroll-margin-top: 86px; }
+  }
+
+  /* ===== Telemóvel inclinado do topo (12/11/2026) ===== */
+  .wp-palco{display:flex;justify-content:center;align-items:center;perspective:1600px;padding:20px 0 44px;position:relative}
+  .wp-palco::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#E3ECE6,rgba(235,242,238,0));z-index:0}
+  .wp-tel{position:relative;z-index:1;width:min(330px,72vw);aspect-ratio:9/17.6;border-radius:54px;padding:11px;
+    background:linear-gradient(145deg,#4a4a4f 0%,#1d1d20 40%,#0f0f11 60%,#3a3a3e 100%);
+    box-shadow:inset 0 0 0 2px #5c5c62,inset 0 0 0 4px #121214,-30px 50px 70px rgba(44,36,22,.30),-8px 14px 22px rgba(44,36,22,.18);
+    transform:rotateY(-18deg) rotateX(6deg) rotateZ(4deg);animation:wp-flutua 6s ease-in-out infinite}
+  .wp-tel::after{content:"";position:absolute;right:-3px;top:22%;width:4px;height:14%;border-radius:0 3px 3px 0;background:#2a2a2d}
+  .wp-tel::before{content:"";position:absolute;left:-3px;top:18%;width:4px;height:8%;border-radius:3px 0 0 3px;background:#2a2a2d;box-shadow:0 70px 0 #2a2a2d}
+  .wp-ecra{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#F8F5F0}
+  .wp-ecra img{position:absolute;left:0;top:34px;width:100%;height:auto;border-radius:0;opacity:0;transition:opacity .9s ease}
+  .wp-ecra img.on{opacity:1}
+  .wp-ilha{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:30%;height:26px;border-radius:20px;background:#0b0b0c;z-index:3}
+  .wp-brilho{position:absolute;inset:0;border-radius:44px;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%);z-index:2;pointer-events:none}
+  .wp-legenda{position:absolute;z-index:4;left:50%;bottom:-6px;transform:translateX(-50%);background:#fff;border:1px solid #E0D5C8;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;color:#2C2416;box-shadow:0 8px 20px rgba(44,36,22,.12);white-space:nowrap}
+  @keyframes wp-flutua{0%,100%{transform:rotateY(-18deg) rotateX(6deg) rotateZ(4deg) translateY(0)}50%{transform:rotateY(-14deg) rotateX(4deg) rotateZ(3deg) translateY(-10px)}}
+  @media (prefers-reduced-motion: reduce){.wp-tel{animation:none}.wp-ecra img{transition:none}}
+  /* o pequeno existe só no telemóvel: tem de ganhar à regra display:flex acima */
+  .wp-palco.pequeno{display:none}
+  @media (max-width:640px){
+    .wp-palco.pequeno{display:flex}
+    .titulo-grid{grid-template-columns:1fr 128px}
+    .wp-palco.pequeno{padding:6px 0 0;perspective:900px}
+    .wp-palco.pequeno::before{display:none}
+    .wp-palco.pequeno .wp-tel{width:122px;border-radius:24px;padding:5px;box-shadow:inset 0 0 0 1px #5c5c62,-12px 18px 26px rgba(44,36,22,.28)}
+    .wp-palco.pequeno .wp-ecra,.wp-palco.pequeno .wp-brilho{border-radius:19px}
+    .wp-palco.pequeno .wp-ecra img{top:14px}
+    .wp-palco.pequeno .wp-ilha{top:6px;height:11px;border-radius:8px}
+    .wp-palco.pequeno .wp-legenda{display:none}
+  }
+
+  /* Video da Marta no topo (Claude, 30/11/2026). No computador fica a direita
+     do titulo, no lugar do telemovel; no telemovel fica logo debaixo do titulo. */
+  .pv-lugar { position:relative; width:100%; aspect-ratio:16/9; }
+  .pv-video { position:absolute; inset:0; border-radius:16px; overflow:hidden; background:#1d1a14; box-shadow:0 14px 40px rgba(44,36,22,.18); }
+  .pv-video video { position:absolute; inset:0; width:100%; height:100%; display:block; background:#1d1a14; }
+  .pv-play { position:absolute; inset:0; display:grid; place-items:center; background:rgba(44,36,22,.15); border:0; padding:0; cursor:pointer; }
+  .pv-play .pv-som { display:inline-flex; align-items:center; gap:10px; min-height:54px; padding:14px 24px; border-radius:999px; background:var(--sage-deep); color:#fff; font:600 17px/1.1 Inter,sans-serif; box-shadow:0 8px 26px rgba(0,0,0,.32); animation:pv-pulsa 2.2s ease-out infinite; }
+  /* Convite grande a ligar o som (3/12/2026): o telemovel nao deixa o video comecar com som sozinho */
+  @keyframes pv-pulsa { 0% { box-shadow:0 8px 26px rgba(0,0,0,.32), 0 0 0 0 rgba(255,255,255,.6); } 70% { box-shadow:0 8px 26px rgba(0,0,0,.32), 0 0 0 18px rgba(255,255,255,0); } 100% { box-shadow:0 8px 26px rgba(0,0,0,.32), 0 0 0 0 rgba(255,255,255,0); } }
+  @media (prefers-reduced-motion: reduce) { .pv-play .pv-som { animation:none; } }
+  .pv-som .pv-tel { display:none; }
+  @media (max-width: 640px) { .pv-som .pv-tel { display:inline; } .pv-som .pv-pc { display:none; } }
+  .pv-video.mudo .pv-play { background:transparent; }
+  .pv-fechar { display:none; position:absolute; top:6px; right:6px; z-index:3; width:34px; height:34px; border:0; border-radius:50%; background:rgba(0,0,0,.6); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  /* Quando a pessoa desce a pagina com o video a tocar com som, ele fica pequeno no canto */
+  .pv-video.flutua { position:fixed; inset:auto; top:104px; right:16px; width:min(340px,56vw); height:auto; aspect-ratio:16/9; z-index:55; border-radius:12px; box-shadow:0 12px 34px rgba(0,0,0,.35); }
+  .pv-video.flutua .pv-fechar { display:block; }
+  @media (max-width: 640px) { .pv-video.flutua { top:86px; right:10px; width:40vw; aspect-ratio:4/5; } }
+  .pv-lugar.ao-alto { aspect-ratio:4/5; }
+  .pv-lugar.ao-alto .pv-play { justify-items:center; align-items:end; padding:0 0 26% 0; } /* no telemovel o botao fica por baixo da cara */
+  .pv-play { justify-items:start; padding-left:5%; } /* o botao fica ao lado da Marta, nao por cima da cara */
+  .pv-video.comecou .pv-play { display:none; }
+  .pv-video.comecou { cursor:auto; }
+  .pv-seccao { text-align:center; padding-top:20px; }
+  .pv-seccao h2 { max-width:24em; margin-left:auto; margin-right:auto; }
+  #pv-bloco { max-width:860px; margin:26px auto 0; }
+
+  /* Teste A/B (4/12/2026) */
+  html:not(.versao-b) .so-b { display:none !important; }
+  html.versao-b .so-a { display:none !important; }
+  html.versao-b #video, html.versao-b #precos, html.versao-b .barra { display:none !important; }
+  html.versao-b.demo-feita #video, html.versao-b.demo-feita #precos { display:block !important; }
+  .saltar { margin:18px 0 0; font-size:14px; }
+  .saltar a { color:var(--brown-muted); }
+  .cta-baixo { margin:30px 0 0; }
+  .cta-baixo .depois { display:none; }
+  html.demo-feita .cta-baixo .antes { display:none; }
+  html.demo-feita .cta-baixo .depois { display:inline; }
+</style>
+<script>
+/* Modo interno (3/12/2026): as visitas do Francisco, da Marta e os testes nao contam.
+   Abrir a pagina uma vez com ?interno=1 em cada browser (computador, telemovel e o do
+   Instagram). Nesse browser deixam de carregar o Google Analytics, o Pixel da Meta e o
+   Clarity, e aparece um aviso pequeno. ?interno=0 volta a contar. */
+(function () {
+  var interno = false;
+  try {
+    var p = new URLSearchParams(window.location.search), q = p.get('interno');
+    if (q === '1') { localStorage.setItem('wedpal_interno', '1'); }
+    if (q === '0') { localStorage.removeItem('wedpal_interno'); }
+    interno = localStorage.getItem('wedpal_interno') === '1';
+    if (q !== null && window.history.replaceState) {
+      p.delete('interno');
+      var resto = p.toString();
+      history.replaceState(null, '', location.pathname + (resto ? '?' + resto : '') + location.hash);
+    }
+  } catch (err) { interno = false; }
+  window.WEDPAL_INTERNO = interno;
+  if (interno) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var a = document.createElement('div');
+      a.textContent = 'Modo interno: esta visita não conta';
+      a.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:9999;background:#2B241A;color:#fff;font:600 12px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;opacity:.85;pointer-events:none';
+      document.body.appendChild(a);
+    });
+  }
+})();
+</script>
+<script>
+/* Teste A/B (4/12/2026): metade das pessoas ve a pagina de sempre (A) e metade a versao B,
+   em que a demonstracao vem logo a seguir ao topo e o video da Marta e os precos so
+   aparecem quando a demonstracao acaba. Cada browser fica sempre com a mesma versao
+   (localStorage wedpal_versao). ?versao=a ou ?versao=b escolhe a versao nesse browser.
+   A versao fica no endereco (versao=a / versao=b) para o Google Analytics e o Clarity. */
+(function () {
+  var v = null;
+  try {
+    var p = new URLSearchParams(location.search), q = (p.get('versao') || '').toLowerCase();
+    if (q === 'a' || q === 'b') { localStorage.setItem('wedpal_versao', q); }
+    v = localStorage.getItem('wedpal_versao');
+    if (v !== 'a' && v !== 'b') { v = Math.random() < 0.5 ? 'a' : 'b'; localStorage.setItem('wedpal_versao', v); }
+    if (p.get('versao') !== v && window.history.replaceState) {
+      p.set('versao', v);
+      history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+    }
+  } catch (err) { v = v || 'a'; }
+  window.WEDPAL_VERSAO = v;
+  document.documentElement.classList.add('versao-' + v);
+})();
+</script>
+<script>
+/* 18 nov 2026: guarda os parametros de origem (utm, src, bonus, promo), como a
+   pagina antiga fazia em src/services/utm.js, com a mesma chave e o mesmo
+   formato. Sem isto, quem comprava a partir desta pagina chegava ao pagamento
+   sem origem (anuncio, bio, email) e a venda ficava sem atribuicao. */
+(function () {
+  try {
+    var campos = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'src', 'bonus', 'promo', 'fbclid'];
+    var p = new URLSearchParams(window.location.search);
+    var dados = {}, tem = false;
+    campos.forEach(function (c) { var v = p.get(c); if (v) { dados[c] = v; tem = true; } });
+    if (tem) {
+      dados.capturadoEm = new Date().toISOString();
+      localStorage.setItem('wedpal_utm', JSON.stringify(dados));
+    }
+  } catch (err) {
+    console.error('[WedPal] Erro ao guardar a origem da visita:', err);
+  }
+})();
+</script><link href="https://lp.wedpal.martaaguiarcosta.com/pt/" rel="canonical"/><meta content="Do primeiro orçamento à última dança: convidados, mesas, orçamento, fornecedores e o guião do dia num só sítio. Pagamento único desde 29 €." name="description"/><meta content="website" property="og_type"/><meta content="https://lp.wedpal.martaaguiarcosta.com/pt/" property="og_url"/><meta content="WedPal · organizem o vosso casamento num só sítio" property="og_title"/><meta content="Do primeiro orçamento à última dança: convidados, mesas, orçamento, fornecedores e o guião do dia num só sítio. Pagamento único desde 29 €." property="og_description"/><meta content="https://wedpal.martaaguiarcosta.com/og-image.png?v=2" property="og_image"/><meta content="pt_PT" property="og_locale"/><meta content="summary_large_image" name="twitter_card"/><link href="/favicon.png" rel="icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><script>if (!window.WEDPAL_INTERNO) { var gaS = document.createElement('script'); gaS.async = true; gaS.src = 'https://www.googletagmanager.com/gtag/js?id=G-MKDTC86RTV'; document.head.appendChild(gaS); }</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MKDTC86RTV');
+</script>
+<script>
+  if (!window.WEDPAL_INTERNO) {
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1951778668806317');
+  fbq('track', 'PageView');
+  }
+</script>
+<script>
+  if (!window.WEDPAL_INTERNO)
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "ywi5qphnar");
+</script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#fff3a3;border-bottom:2px solid #e0b400;padding:10px 14px;font:600 14px/1.45 system-ui;color:#3a2e00;text-align:center">Rascunho, ainda não publicado. A amarelo está o que muda: convites digitais só no Completo, save the date nas duas versões.<br><span id="rv-versao"></span> · <a href="?versao=a#convites" style="color:#3a2e00">Ver versão A</a> · <a href="?versao=b#convites" style="color:#3a2e00">Ver versão B</a> · <a href="#convites" style="color:#3a2e00">Secção nova</a></div>
+<script>document.getElementById('rv-versao').textContent = 'Estás a ver a versão ' + (window.WEDPAL_VERSAO === 'b' ? 'B (demonstração primeiro, preços no fim)' : 'A (a página de sempre)');</script><noscript><img alt="" height="1" src="https://www.facebook.com/tr?id=1951778668806317&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
+<!-- Black Week (21 a 29 nov 2026). Aparece sozinha nas datas, pelo script do fim. -->
+<div class="faixa-convidado" hidden="" id="faixa-convidado" role="note"></div>
+<div class="faixa-bw" hidden="" id="faixa-bw" role="note">
+<span class="faixa-bw__titulo" id="bw-titulo">BLACK WEEK</span>
+<span class="faixa-bw__texto" id="bw-texto">Até domingo, 29 de novembro, o <em>WedPal</em> Completo custa <b>29 €</b> em vez de 59 €.</span>
+<span class="faixa-bw__accoes"><span class="faixa-bw__contagem" id="bw-contagem"></span><a class="faixa-bw__botao" href="#precos" id="bw-botao">Ver o Completo</a></span>
+</div>
+<!-- Topo -->
+<header class="topo">
+<div class="wrap">
+<img alt="WedPal" src="/wedpal-logo.png"/>
+<a class="entrar" href="https://wedpal.martaaguiarcosta.com/#acesso">Entrar</a>
+</div>
+</header>
+
+<!-- Hero -->
+<section class="hero seccao">
+<div class="wrap">
+<div class="hero-texto">
+<div class="titulo-grid"><div><p class="rotulo">Para quem está a organizar o próprio casamento</p>
+<h1>Do primeiro orçamento à última dança, o vosso casamento organizado num só sítio.</h1></div><div class="wp-palco pequeno so-tel">
+  <div class="wp-tel">
+    <div class="wp-ecra">
+      <img class="on" src="/img/demo/demo-painel.webp?v=2" alt="Painel do WedPal" data-l="O vosso painel">
+      <img src="/img/demo/demo-convidados.webp?v=2" alt="Convidados" data-l="Quem já confirmou">
+      <img src="/img/demo/demo-planta.webp?v=2" alt="Planta das mesas" data-l="A planta das mesas">
+      <img src="/img/demo/demo-orcamento.webp?v=2" alt="Orçamento" data-l="Quanto falta pagar">
+      <img src="/img/demo/demo-modo-dia.webp?v=2" alt="Modo Dia" data-l="O dia, hora a hora">
+      <div class="wp-brilho"></div>
+    </div>
+    <div class="wp-ilha"></div>
+    <div class="wp-legenda">O vosso painel</div>
+  </div>
+</div></div>
+<p class="hero-sub">Convidados, mesas, orçamento, fornecedores e o guião do dia. Num só sítio, os dois ao mesmo tempo, cada um no seu telemóvel.</p>
+<a class="btn" href="#demo">Ver como fica o nosso painel</a>
+<p class="hero-nota">5 perguntas · menos de 1 minuto · sem email nem registo</p>
+<div class="autora">
+<img alt="Marta, criadora do WedPal" src="/img/sobre-fundadora.jpg"/>
+<p>Criado pela Marta, wedding planner durante mais de 10 anos.</p>
+</div>
+<div class="selos">
+<span><span aria-hidden="true" class="check">✓</span>Pagamento único</span>
+<span><span aria-hidden="true" class="check">✓</span>Acesso até depois do casamento</span>
+<span><span aria-hidden="true" class="check">✓</span>14 dias para experimentar</span>
+</div>
+
+</div>
+<div class="hero-imagem">
+<div class="wp-palco">
+  <div class="wp-tel">
+    <div class="wp-ecra">
+      <img class="on" src="/img/demo/demo-painel.webp?v=2" alt="Painel do WedPal" data-l="O vosso painel">
+      <img src="/img/demo/demo-convidados.webp?v=2" alt="Convidados" data-l="Quem já confirmou">
+      <img src="/img/demo/demo-planta.webp?v=2" alt="Planta das mesas" data-l="A planta das mesas">
+      <img src="/img/demo/demo-orcamento.webp?v=2" alt="Orçamento" data-l="Quanto falta pagar">
+      <img src="/img/demo/demo-modo-dia.webp?v=2" alt="Modo Dia" data-l="O dia, hora a hora">
+      <div class="wp-brilho"></div>
+    </div>
+    <div class="wp-ilha"></div>
+    <div class="wp-legenda">O vosso painel</div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Video da Marta, numa seccao so dele debaixo do topo (Claude, 30/11/2026) -->
+<section class="pv-seccao seccao" id="video">
+<div class="wrap">
+<p class="rotulo"><span class="so-b">O passo seguinte · </span>4 minutos com a Marta</p>
+<h2>O <em>WedPal</em> por dentro e as dúvidas de quase todos os noivos</h2>
+<div id="pv-bloco">
+<div class="pv-lugar">
+<div class="pv-video mudo" id="pv-video">
+<video id="pv-v" preload="metadata" muted playsinline></video>
+<script>
+/* Fonte do video (30/11/2026). Vem do Bunny Stream (biblioteca 826727), que guarda o
+   original e manda a cada pessoa a qualidade que a internet dela aguenta.
+   Telemovel (ate 640 px): versao 4:5, ao alto. Computador: horizontal.
+   Le-se com o hls.js (js/hls.min.js, so e carregado quando o video vai tocar), que
+   comeca logo numa qualidade boa; onde nao funcionar, usa o leitor do proprio browser.
+   Se o Bunny falhar, usa os mp4 guardados neste projecto (video/). */
+(function () {
+  var v = document.getElementById('pv-v');
+  var tel = window.matchMedia && matchMedia('(max-width: 640px)').matches;
+  var HLS = 'https://vz-f553cada-192.b-cdn.net/' + (tel ? '89bba4c3-ded9-49e1-b877-24d9dbf937d9' : '85737c92-6434-4374-9109-63289d0bbe26') + '/playlist.m3u8';
+  var MP4 = tel ? '/video/marta-4x5.mp4?v=2' : '/video/marta.mp4?v=3';
+  v.poster = tel ? '/video/marta-4x5-capa.jpg' : '/video/marta-capa.jpg';
+  if (tel) { document.getElementById('pv-video').parentNode.classList.add('ao-alto'); }
+  function mp4(motivo) {
+    console.error('[WedPal] O video do Bunny falhou, uso o mp4 da pagina:', motivo);
+    var t = v.currentTime || 0, tocava = !v.paused || window.pvQuerTocar;
+    v.src = MP4;
+    v.addEventListener('loadedmetadata', function () {
+      try { v.currentTime = t; } catch (e) {}
+      if (tocava) { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+    }, { once: true });
+  }
+  var pronto = null;
+  window.pvCarregar = function () {
+    if (pronto) { return pronto; }
+    pronto = new Promise(function (ok) {
+      function nativo() {
+        if (v.canPlayType('application/vnd.apple.mpegurl')) {
+          v.addEventListener('error', function () { if (/\.m3u8/.test(v.currentSrc)) { mp4('erro no leitor'); } }, { once: true });
+          v.src = HLS;
+        } else { mp4('sem hls'); }
+        ok();
+      }
+      // hls.js primeiro (deixa comecar logo numa qualidade boa); leitor do browser so se nao der
+      var s = document.createElement('script');
+      s.src = '/js/hls.min.js'; s.async = true;
+      s.onload = function () {
+        if (!window.Hls || !Hls.isSupported()) { nativo(); return; }
+        var h = new Hls({ capLevelToPlayerSize: true, abrEwmaDefaultEstimate: 4000000 });
+        h.on(Hls.Events.ERROR, function (e, d) { if (d.fatal) { h.destroy(); mp4(d.details); } });
+        h.loadSource(HLS); h.attachMedia(v); ok();
+      };
+      s.onerror = nativo;
+      document.head.appendChild(s);
+    });
+    return pronto;
+  };
+})();
+</script>
+<button class="pv-play" id="pv-play" type="button" aria-label="Ver o vídeo da Marta com som"><span class="pv-som"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="pv-tel">Toca para ouvir a Marta</span><span class="pv-pc">Clica para ouvir a Marta</span></span></button>
+<button class="pv-fechar" id="pv-fechar" type="button" aria-label="Fechar o vídeo pequeno">&times;</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Preços -->
+<section class="seccao" id="precos">
+<div class="wrap">
+<p class="rotulo">Preço</p>
+<h2>Um pagamento. Acesso até depois do casamento.</h2>
+<p style="margin: 0 0 36px; max-width: 46em">A organização de uma wedding planner, ao vosso ritmo. Cada convidado, cada fornecedor, cada pagamento e cada minuto do dia no sítio certo.</p>
+<div class="planos">
+<div class="plano destaque">
+<p class="selo-escolhido" id="bw-selo">O mais escolhido</p>
+<p class="nome">Completo</p>
+<p class="valor" id="bw-valor">59 €</p>
+<p class="bw-ate" hidden="" id="bw-ate">Só até domingo, 29 de novembro</p>
+<p class="preco-convidado" hidden="" id="preco-convidado">Para convidados: <b>53,10 €</b> (10% de desconto)</p>
+<p class="para">Para organizar o casamento e para o próprio dia</p>
+<ul class="lista">
+<li class="mais">Tudo o que está no Essencial, mais:</li>
+<li style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;"><span aria-hidden="true" class="check">✓</span>Convites digitais: 6 modelos</li>
+<li><span aria-hidden="true" class="check">✓</span>Mesas e lugares, a planta da sala</li>
+<li><span aria-hidden="true" class="check">✓</span>Guião do dia, hora a hora, com o Modo Dia</li>
+<li><span aria-hidden="true" class="check">✓</span>Menu e música para o DJ</li>
+<li><span aria-hidden="true" class="check">✓</span>Presentes e galeria de fotografias por QR</li>
+</ul>
+<a class="btn" data-plano="completo" href="https://wedpal.martaaguiarcosta.com/#pagamento/completo" style="font-size: 16px; padding: 15px 24px">Quero o Completo</a>
+</div>
+<div class="plano">
+<p class="nome">Essencial</p>
+<p class="valor">29 €</p>
+<p class="bw-nota" hidden="" id="bw-nota">Esta semana o Completo custa o mesmo.</p>
+<p class="para">Para organizar o casamento</p>
+<ul class="lista">
+<li><span aria-hidden="true" class="check">✓</span>Convidados e confirmações online</li>
+<li style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;"><span aria-hidden="true" class="check">✓</span>Save the date digital</li>
+<li><span aria-hidden="true" class="check">✓</span>Fornecedores, com propostas e comparação</li>
+<li><span aria-hidden="true" class="check">✓</span>Orçamento e pagamentos</li>
+<li><span aria-hidden="true" class="check">✓</span>Tarefas e agenda</li>
+<li><span aria-hidden="true" class="check">✓</span>Arquivo de propostas e contratos</li>
+<li><span aria-hidden="true" class="check">✓</span>Inspirações por categoria</li>
+</ul>
+<a class="btn-linha" data-plano="essencial" href="https://wedpal.martaaguiarcosta.com/#pagamento/essencial">Quero o Essencial</a>
+</div>
+</div>
+<div class="so-tel">
+<p class="rotulo" style="margin:30px 0 4px">Lado a lado</p>
+<table class="compacta"><thead><tr><th>O que inclui</th><th><b>Completo</b><span id="bw-tabela">59 €</span></th><th><b>Essencial</b>29 €</th></tr></thead><tbody><tr class=""><td>Convidados e confirmações online</td><td class="c">✓</td><td class="e">✓</td></tr><tr style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;"><td>Save the date digital</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Fornecedores e propostas</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Orçamento e pagamentos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Tarefas e agenda</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Arquivo de contratos</td><td class="c">✓</td><td class="e">✓</td></tr><tr class=""><td>Inspirações</td><td class="c">✓</td><td class="e">✓</td></tr><tr class="dif" style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;"><td>Convites digitais (6 modelos)</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Planta das mesas</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Guião do dia e Modo Dia</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Menu e música para o DJ</td><td class="c">✓</td><td class="n">·</td></tr><tr class="dif"><td>Presentes e galeria por QR</td><td class="c">✓</td><td class="n">·</td></tr></tbody></table>
+</div>
+
+<div class="tabela-caixa">
+<table>
+<thead>
+<tr>
+<th scope="col">O que inclui</th>
+<th scope="col">Completo</th>
+<th scope="col">Essencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="modulo-nome">Convidados e confirmações online</span><span class="modulo-desc">Cada convidado responde pelo telemóvel e a vossa lista actualiza-se sozinha.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;">
+<td><span class="modulo-nome">Save the date digital</span><span class="modulo-desc">Anunciam a data a toda a gente com um link, muito antes do convite, no mesmo modelo.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Fornecedores, com propostas e comparação</span><span class="modulo-desc">As propostas frente a frente, para escolherem pelo que está incluído e não só pelo preço.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Orçamento e pagamentos</span><span class="modulo-desc">O previsto, o que já está pago e o que falta, rubrica a rubrica.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Tarefas e agenda</span><span class="modulo-desc">A checklist acerta-se à vossa data, e tudo o que tem dia marcado vai para a agenda.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Arquivo de propostas e contratos</span><span class="modulo-desc">Os PDF e os contratos guardados junto do fornecedor a que pertencem.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Inspirações por categoria</span><span class="modulo-desc">Imagens e links do Pinterest arrumados por tema, num mood board só vosso.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+</tr>
+<tr style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;">
+<td><span class="modulo-nome">Convites digitais</span><span class="modulo-desc">Seis modelos, na vossa cor. O convidado abre o convite, confirma, e a resposta entra sozinha na vossa lista.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Mesas e lugares, a planta da sala</span><span class="modulo-desc">Arrastam as mesas e os convidados com o dedo, até a sala ficar fechada.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Guião do dia, hora a hora, com o Modo Dia</span><span class="modulo-desc">O dia inteiro hora a hora. No próprio dia, mostra o que está a acontecer e liga a quem trata dele.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Menu e música para o DJ</span><span class="modulo-desc">As ementas e as provas num sítio, e a folha com as músicas pronta a entregar ao DJ.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+<tr>
+<td><span class="modulo-nome">Presentes e galeria de fotografias por QR</span><span class="modulo-desc">Os convidados reservam o presente e, com um QR na mesa, enviam as fotografias que tiraram.</span></td>
+<td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
+<td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 22px 0 0; font-size: 15px; color: var(--brown-muted)">Pagamento único · IVA incluído · acesso até depois do casamento</p>
+<div class="escolher">
+<p>Qual escolher?</p>
+<p>Se vão querer <mark style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;">os convites digitais,</mark> a planta das mesas ou o guião do dia, levem já o Completo. Se ainda estão no início, o Essencial chega.</p>
+<p>Podem começar pelo Essencial e passar para o Completo mais tarde por <strong>39 €</strong>, sem perder nada do que já fizeram.</p>
+</div>
+<p style="margin: 22px 0 0; font-size: 16px">Nas duas versões: os dados guardados em qualquer dispositivo, todas as actualizações incluídas e suporte por email em menos de 24 horas.</p>
+<p class="garantia"><span aria-hidden="true" class="check">✓</span><span>14 dias para experimentar. Se não for para vocês, devolvemos o valor pago, sem perguntas.</span></p>
+<p class="pagamentos">MB Way · cartão · PayPal · Apple Pay · Google Pay</p>
+</div>
+</section>
+<!-- Demonstração -->
+<section class="demo seccao" id="demo">
+<div class="wrap">
+<p class="rotulo"><span class="so-a">Experimentem</span><span class="so-b">Comecem por aqui</span></p>
+<h2>Vejam como seria o vosso painel</h2>
+<p style="margin: 0 0 32px; max-width: 46em">Respondem a cinco perguntas e o <em>WedPal</em> mostra-vos o vosso casamento: os vossos nomes, a contagem e o que convém tratar agora.</p>
+<div class="demo-cartao">
+<div id="perguntas">
+<p style="margin: 0 0 22px; font-size: 14px; font-weight: 600; color: var(--sage-deep)">Passo <span id="num-passo">1</span> de 5</p>
+<div class="passo" data-passo="1">
+<h3><span class="so-a">Como se chamam os noivos?</span><span class="so-b">Por fim, como se chamam os noivos?</span></h3>
+<p class="demo-ajuda"><span class="so-a">São os nomes que aparecem no vosso painel.</span><span class="so-b">Para o painel aparecer com os vossos nomes.</span></p>
+<div class="campos">
+<label>Nome de um
+              <input autocomplete="off" id="nome1" type="text"/>
+</label>
+<label>Nome do outro
+              <input autocomplete="off" id="nome2" type="text"/>
+</label>
+</div>
+</div>
+<div class="passo escondido" data-passo="2">
+<h3>Quando é o casamento?</h3>
+<p class="demo-ajuda">Com a data, o <em>WedPal</em> sabe em que fase estão e o que vem a seguir.</p>
+<input id="data" type="date"/>
+<label class="sem-data">
+<input id="sem-data" type="checkbox"/>
+            Ainda não temos data
+          </label>
+</div>
+<div class="passo escondido" data-passo="3">
+<h3 style="margin-bottom: 20px">Quantos convidados, mais ou menos?</h3>
+<div class="opcoes" data-campo="convidados">
+<button class="opcao" data-valor="ate50" type="button">Até 50</button>
+<button class="opcao" data-valor="m50a100" type="button">50 a 100</button>
+<button class="opcao" data-valor="m100a150" type="button">100 a 150</button>
+<button class="opcao" data-valor="mais150" type="button">Mais de 150</button>
+</div>
+</div>
+<div class="passo escondido" data-passo="4">
+<h3 style="margin-bottom: 20px">Que tipo de cerimónia?</h3>
+<div class="opcoes" data-campo="cerimonia">
+<button class="opcao" data-valor="civil" type="button">Civil</button>
+<button class="opcao" data-valor="missa" type="button">Religiosa com missa</button>
+<button class="opcao" data-valor="semmissa" type="button">Religiosa sem missa</button>
+<button class="opcao" data-valor="naosabemos" type="button">Ainda não sabemos</button>
+</div>
+</div>
+<div class="passo escondido" data-passo="5">
+<h3>O que vos preocupa mais?</h3>
+<p class="demo-ajuda">Escolham uma. A Marta deixa-vos uma dica.</p>
+<div class="opcoes" data-campo="preocupacao">
+<button class="opcao" data-valor="orcamento" type="button">O orçamento fugir do controlo</button>
+<button class="opcao" data-valor="fornecedores" type="button">Encontrar os fornecedores certos</button>
+<button class="opcao" data-valor="convidados" type="button">A lista de convidados</button>
+<button class="opcao" data-valor="esquecer" type="button">Esquecermo-nos de alguma coisa</button>
+<button class="opcao" data-valor="dia" type="button">O próprio dia correr mal</button>
+<button class="opcao" data-valor="tempo" type="button">Não termos tempo para tratar de tudo</button>
+</div>
+</div>
+<p class="erro escondido" id="erro"></p>
+<div class="demo-accoes">
+<button class="btn" id="avancar" style="font-size: 16px; padding: 15px 30px" type="button">Continuar</button>
+<button class="btn-texto escondido" id="voltar" type="button">Voltar</button>
+</div>
+<p class="saltar so-b"><a href="#precos">Preferem ver já os preços?</a></p>
+</div>
+<div class="escondido" id="resultado">
+<h3 id="saudacao" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 32px; margin: 0 0 6px"></h3>
+<p id="contagem" style="margin: 0 0 26px"></p>
+<div class="painel">
+<div class="painel-bloco">
+<p class="painel-rotulo">Onde estão agora</p>
+<p id="fase" style="margin: 0 0 12px; font-weight: 600; color: var(--brown-heading)"></p>
+<ul id="tarefas"></ul>
+</div>
+<div class="painel-bloco">
+<p class="painel-rotulo">O vosso dia, momento a momento</p>
+<ul id="momentos" style="margin-bottom: 12px"></ul>
+<p style="margin: 0; font-size: 13px; color: var(--brown-muted)">Exemplo com a cerimónia às 16:00. No <em>WedPal</em> põem as horas do vosso dia e, em cada momento, o fornecedor que trata dele.</p>
+</div>
+<div class="painel-bloco">
+<p class="painel-rotulo" id="rotulo-convidados">Os vossos convidados</p>
+<p style="margin: 0; font-size: 15px">A lista, as respostas e a planta das mesas ficam no mesmo sítio, e os dois veem tudo ao mesmo tempo, cada um no seu telemóvel.</p>
+</div>
+<div class="painel-bloco dica">
+<p class="painel-rotulo">Dica da Marta</p>
+<p id="dica" style="margin: 0 0 10px; font-size: 15px"></p>
+<p class="assinatura" style="margin: 0; font-size: 15px">Marta</p>
+</div>
+</div>
+<div class="demo-accoes">
+<a class="btn so-a" data-demo-cta="" href="#precos">Quero o nosso painel a sério · desde 29 €</a><a class="btn so-b" data-demo-cta="" href="#video">Continuar: a Marta e os preços</a>
+<button class="btn-texto" id="recomecar" type="button">Recomeçar</button>
+</div>
+<p style="margin: 14px 0 0; font-size: 14px; color: var(--brown-muted)">Isto é uma pré-visualização. No <em>WedPal</em> há mais nove módulos à vossa espera.</p>
+</div>
+</div>
+
+
+</div>
+</section>
+<script>
+/* Teste A/B: na versao B a demonstracao passa para logo a seguir ao topo. */
+if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementById('demo'), v = document.getElementById('video'); if (d && v) { v.parentNode.insertBefore(d, v); } })(); }
+</script>
+<!-- Para os convidados -->
+<!-- Convites digitais (10/12/2026). Ecrãs recortados do vídeo da Marta de 10/12 (casamento de exemplo Carolina e Tiago). -->
+<section class="convites seccao" id="convites" style="outline:6px solid #e0b400;outline-offset:-6px;position:relative"><div style="position:absolute;top:14px;right:14px;background:#e0b400;color:#3a2e00;font:700 13px system-ui;padding:4px 10px;border-radius:6px">SECÇÃO NOVA</div>
+<div class="wrap">
+<div class="convites-texto">
+<p class="rotulo">Novo · Convites digitais</p>
+<h2>O vosso convite, no telemóvel de cada convidado</h2>
+<p style="margin: 0 0 24px">Escolhem um de seis modelos e a cor. Cada convidado recebe o seu link, abre o envelope, vê os locais com mapa e o programa do dia, e confirma logo ali. A resposta entra sozinha na vossa lista, sem andarem a perguntar um a um «então, vens?».</p>
+<ul class="lista-limpa">
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Save the date.</strong> Anunciam a data muito antes do convite, no mesmo modelo. Está nas duas versões.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Convite com confirmação.</strong> Seis modelos, envelope a abrir, locais com mapa e o programa do dia. Está no Completo.</span></li>
+</ul>
+<p class="ver-precos"><a class="btn-linha" href="#precos">Ver planos</a></p>
+</div>
+<div class="convites-imagem">
+<figure><img alt="Save the date do WedPal no telemóvel: Carolina e Tiago, sábado, 12 de junho de 2027, Sintra" height="756" loading="lazy" src="/img/convites/save-the-date-pt.webp" width="348"/><figcaption>Save the date<span>Nas duas versões</span></figcaption></figure>
+<figure><img alt="Convite do WedPal com a confirmação de presença: Contamos contigo? Vou! Não vou poder" height="780" loading="lazy" src="/img/convites/convite-confirmar-pt.webp" width="366"/><figcaption>Convite com confirmação<span>No Completo</span></figcaption></figure>
+</div>
+</div>
+</section>
+<section class="convidados seccao">
+<div class="wrap">
+<div class="convidados-texto">
+<p class="rotulo">Para os vossos convidados</p>
+<h2>Os vossos convidados também vão gostar</h2>
+<p style="margin: 0 0 24px">Cada convidado recebe um link pessoal. Abre no telemóvel, sem instalar nada nem criar conta, e tudo o que fizer chega directo ao vosso <em>WedPal</em>.</p>
+<ul class="lista-limpa">
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Confirmação de presença.</strong> Dizem se vão, se levam acompanhante e o que não podem comer.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Pedidos de música.</strong> Vocês recebem a lista toda junta e passam-na ao DJ.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Lista de presentes.</strong> Vêem o que falta e reservam, para não chegarem três torradeiras iguais.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Encontra a tua mesa.</strong> No dia, procuram o nome e vêem logo onde ficam.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Galeria do casamento.</strong> Com um QR em cada mesa, enviam as fotografias que tiraram.</span></li>
+</ul>
+<p class="cta-baixo so-b"><a class="btn" href="#demo"><span class="antes">Ver como fica o nosso painel</span><span class="depois">Ver os preços</span></a></p>
+</div>
+<div class="convidados-imagem">
+<img alt="Página de confirmação de presença que o convidado abre no telemóvel" src="/img/convidados/rsvp-pt.webp"/>
+</div>
+</div>
+</section>
+<!-- Testemunhos -->
+<section class="testemunhos seccao">
+<div class="wrap">
+<p class="rotulo">Mensagens reais</p>
+<h2 style="margin-bottom: 32px">Quem já usa, recomenda</h2>
+<div class="grelha grelha--testemunhos">
+<div class="testemunho testemunho--destaque">
+<p>«O <em>WedPal</em> tem sido uma ajuda imensa para entrar nesse universo de casamento, principalmente para quem está organizando tudo por conta própria: consigo tirar as coisas da cabeça e visualizar o andamento de cada parte essencial, das músicas aos fornecedores, das contas à lista de convidados. O processo não é simples e pode ser desgastante, e o <em>WedPal</em> tem sido uma mão na roda, a minha salvação: sem ele, eu estaria completamente cega. Uso no iPad, no computador e no aplicativo, e o atendimento próximo, que ouve os feedbacks e os transforma em atualizações, faz toda a diferença. Recomendo para qualquer pessoa que vai se casar.»</p>
+<p>Júlia, noiva, a organizar sozinha o seu casamento</p>
+</div>
+<div class="testemunho">
+<p>«É a ferramenta que me permite ter toda a informação importante num só sítio, e que posso aceder a qualquer momento em qualquer lugar ou dispositivo.»</p>
+<p>Inês, noiva, a organizar o casamento a dois</p>
+</div>
+<div class="testemunho">
+<p>«Com o <em>WedPal</em> consegui ter os convidados, as mesas, o orçamento e as tarefas tudo no mesmo sítio, e isso tirou-me um peso enorme de cima.»</p>
+<p>Noiva, a organizar o casamento sozinha · <a href="/img/testemunho-1.png">ver a mensagem original</a></p>
+</div>
+<div class="testemunho">
+<p>«Recomendo a toda a gente, é realmente como ter uma wedding planner no nosso bolso.»</p>
+<p>A ajudar a melhor amiga a organizar o casamento · <a href="/img/testemunho-2.png">ver a mensagem original</a></p>
+</div>
+<div class="testemunho">
+<p>«Ofereci à minha afilhada, como presente de casamento, e superou todas as expectativas.»</p>
+<p>Madrinha que o ofereceu à afilhada · <a href="/img/testemunho-3.png">ver a mensagem original</a></p>
+</div>
+</div>
+<p class="cta-baixo so-b"><a class="btn" href="#demo"><span class="antes">Ver como fica o nosso painel</span><span class="depois">Ver os preços</span></a></p>
+</div>
+</section>
+<!-- FAQ -->
+<section class="faq seccao">
+<div class="wrap">
+<h2 style="margin-bottom: 28px">Antes de decidirem</h2>
+<details>
+<summary>Precisamos de pagar outra vez no futuro?</summary>
+<p id="bw-faq">Não. Pagam uma vez, 29 € pelo Essencial ou 59 € pelo Completo, e não há renovação automática nem surpresas.</p>
+</details>
+<details>
+<summary>Durante quanto tempo temos acesso?</summary>
+<p>Até 2 meses depois do casamento. Ainda não têm data? Começam com 12 meses de acesso e, quando puserem a data do casamento na app, o prazo estende-se sozinho. Quando o acesso termina, os vossos dados não são apagados.</p>
+</details>
+<details open>
+<summary>Qual é a diferença entre o Essencial e o Completo?</summary>
+<p>O Essencial tem o que precisam para organizar: convidados e confirmações, <mark style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;">save the date,</mark> fornecedores, orçamento, tarefas, agenda, arquivo e inspirações. O Completo junta <mark style="background:#fff3a3;outline:2px solid #e0b400;border-radius:4px;">os convites digitais e</mark> o que se usa na recta final e no próprio dia: planta das mesas, menu, guião do dia com o Modo Dia, música, presentes e galeria de fotografias.</p>
+</details>
+<details>
+<summary>Podemos usar no telemóvel?</summary>
+<p>Sim. O <em>WedPal</em> funciona no browser de qualquer dispositivo, computador, tablet ou telemóvel. Não é preciso instalar nada.</p>
+</details>
+<details>
+<summary>Podemos usar os dois? E as madrinhas ou a wedding planner?</summary>
+<p>Sim, com quem quiserem e sem custo extra. Nas Definições criam uma password: quem a tiver vê e edita tudo, tal como vocês.</p>
+</details>
+<details>
+<summary>Os nossos dados estão seguros?</summary>
+<p>Sim. Ficam guardados na Google Firebase, com autenticação segura e encriptação. Nunca partilhamos nada com terceiros.</p>
+</details>
+<details>
+<summary>O que acontece depois de pagar?</summary>
+<p>Recebem um email com o código de acesso. Entram no <em>WedPal</em>, inserem o código e fazem login com a conta Google ou com email e password. É imediato.</p>
+</details>
+<p class="cta-baixo so-b"><a class="btn" href="#demo"><span class="antes">Ver como fica o nosso painel</span><span class="depois">Ver os preços</span></a></p>
+</div>
+</section>
+<!-- Partilha -->
+<section class="partilha">
+<div class="wrap">
+<h2>Decidem a dois?</h2>
+<p style="margin: 0 0 24px">Enviem esta página ao vosso noivo ou à vossa noiva.</p>
+<a class="btn-linha" href="https://wa.me/?text=Encontrei%20isto%20para%20organizarmos%20o%20casamento%3A%20https%3A%2F%2Flp.wedpal.martaaguiarcosta.com%2Fpt%2F">Enviar pelo WhatsApp</a>
+</div>
+</section>
+<!-- Rodapé -->
+<footer class="rodape">
+<div class="wrap">
+<em>WedPal</em> · Marta Aguiar Costa · <a href="https://wedpal.martaaguiarcosta.com/#terms">Termos</a> · <a href="https://wedpal.martaaguiarcosta.com/#privacy">Privacidade</a>
+</div>
+</footer>
+<!-- Barra fixa (só aparece depois do teste, Claude 12/11) -->
+<div class="barra" id="barra">
+<div class="wrap">
+<div>
+<p class="preco" id="bw-barra-preco">Desde 29 €</p>
+<p class="detalhe" id="bw-barra-detalhe">pagamento único · garantia de 14 dias</p>
+</div>
+<a href="#precos">Ver planos</a>
+</div>
+</div>
+<script>
+(function () {
+  /* Teste A/B (7/12/2026): na versao B comeca pelas perguntas de tocar (convidados, cerimonia,
+     preocupacao), depois a data e os nomes no fim; cada toque avanca sozinho. Na A fica tudo igual. */
+  var versaoB = window.WEDPAL_VERSAO === 'b';
+  var ordem = versaoB ? [3, 4, 5, 2, 1] : [1, 2, 3, 4, 5];
+  var estado = { idx: 0, convidados: '', cerimonia: '', preocupacao: '' };
+  function atual() { return ordem[estado.idx]; }
+
+  var faixas = { ate50: 'até 50', m50a100: '50 a 100', m100a150: '100 a 150', mais150: 'mais de 150' };
+
+  var dicas = {
+    orcamento: 'Antes de pedirem o primeiro orçamento, decidam o valor máximo total e dividam-no por rubricas. O espaço e o catering costumam levar perto de metade.',
+    fornecedores: 'Fechem primeiro a data e o espaço, porque é a primeira coisa que os outros fornecedores vos vão perguntar. E peçam sempre o orçamento por escrito.',
+    convidados: 'Façam a lista em três colunas: quem tem mesmo de estar, quem gostavam que estivesse e quem vem por obrigação. É o número de convidados que decide que espaços vos servem.',
+    esquecer: 'Não confiem na memória. Tudo o que combinarem com um fornecedor fica escrito no mesmo sítio, com a data. O que se esquece quase nunca é uma coisa grande: são os pormenores combinados ao telefone.',
+    dia: 'Escolham uma pessoa de confiança para ser o contacto dos fornecedores no dia e dêem-lhe o horário completo. No dia do casamento, os noivos não devem ter de atender o telemóvel.',
+    tempo: 'Marquem uma hora por semana, sempre no mesmo dia, só para o casamento. Pouco tempo, mas certo, rende mais do que uma tarde de aflição por mês.'
+  };
+
+  var tarefasPorFase = {
+    'Ainda sem data': ['Decidir a data e visitar espaços', 'Definir o valor máximo total', 'Fazer a primeira lista de convidados'],
+    'No início': ['Fechar a data e o espaço', 'Fazer a primeira lista de convidados', 'Pedir orçamentos de catering'],
+    'A meio': ['Fechar fotografia e música', 'Enviar os convites', 'Marcar a prova de menu'],
+    'Recta final': ['Fechar o número final de convidados', 'Fazer a planta das mesas', 'Combinar o horário do dia com os fornecedores']
+  };
+
+  var momentos = ['09:30 · maquilhagem e penteado', '15:30 · chegada dos convidados', '16:00 · cerimónia', '17:30 · cocktail e fotografias', '20:00 · jantar', '23:00 · abertura do baile'];
+
+  function $(id) { return document.getElementById(id); }
+
+  function mostrarPasso() {
+    var passos = document.querySelectorAll('.passo');
+    for (var i = 0; i < passos.length; i++) {
+      var n = parseInt(passos[i].getAttribute('data-passo'), 10);
+      passos[i].classList.toggle('escondido', n !== atual());
+    }
+    $('num-passo').textContent = estado.idx + 1;
+    $('avancar').textContent = estado.idx === ordem.length - 1 ? 'Ver o nosso painel' : 'Continuar';
+    $('voltar').classList.toggle('escondido', estado.idx === 0);
+    limparErro();
+  }
+
+  function erro(texto) {
+    $('erro').textContent = texto;
+    $('erro').classList.remove('escondido');
+  }
+
+  function limparErro() {
+    $('erro').textContent = '';
+    $('erro').classList.add('escondido');
+  }
+
+  function dias() {
+    var valor = $('data').value;
+    if (!valor || $('sem-data').checked) { return null; }
+    var alvo = new Date(valor + 'T12:00:00');
+    if (isNaN(alvo.getTime())) { return null; }
+    var d = Math.ceil((alvo.getTime() - new Date().getTime()) / 86400000);
+    return d > 0 ? d : 0;
+  }
+
+  function fase(d) {
+    if (d === null) { return 'Ainda sem data'; }
+    if (d > 240) { return 'No início'; }
+    if (d > 120) { return 'A meio'; }
+    return 'Recta final';
+  }
+
+  function encherLista(elemento, itens) {
+    elemento.textContent = '';
+    for (var i = 0; i < itens.length; i++) {
+      var li = document.createElement('li');
+      li.textContent = itens[i];
+      elemento.appendChild(li);
+    }
+  }
+
+  function mostrarResultado() {
+    var n1 = $('nome1').value.trim();
+    var n2 = $('nome2').value.trim();
+    var d = dias();
+    var f = fase(d);
+
+    $('saudacao').textContent = 'Olá, ' + n1 + ' e ' + n2 + '!';
+
+    var contagem = $('contagem');
+    contagem.textContent = '';
+    if (d === null) {
+      contagem.textContent = 'Quando tiverem data, a contagem aparece aqui.';
+      contagem.style.fontSize = '17px';
+      contagem.style.color = 'var(--brown-muted)';
+    } else {
+      var forte = document.createElement('strong');
+      forte.textContent = d;
+      forte.style.fontSize = '30px';
+      forte.style.color = 'var(--sage-deep)';
+      contagem.appendChild(forte);
+      contagem.appendChild(document.createTextNode(' dias para o vosso casamento'));
+      contagem.style.fontSize = '19px';
+      contagem.style.color = '';
+    }
+
+    $('fase').textContent = 'Fase «' + f + '»';
+    encherLista($('tarefas'), tarefasPorFase[f]);
+    encherLista($('momentos'), momentos);
+    $('rotulo-convidados').textContent = 'Os vossos ' + (faixas[estado.convidados] || 'até 50') + ' convidados';
+    $('dica').textContent = dicas[estado.preocupacao] || dicas.esquecer;
+
+    $('perguntas').classList.add('escondido');
+    $('resultado').classList.remove('escondido');
+  }
+
+  var grupos = document.querySelectorAll('.opcoes');
+  for (var g = 0; g < grupos.length; g++) {
+    (function (grupo) {
+      var campo = grupo.getAttribute('data-campo');
+      grupo.addEventListener('click', function (ev) {
+        var alvo = ev.target.closest('.opcao');
+        if (!alvo) { return; }
+        var botoes = grupo.querySelectorAll('.opcao');
+        for (var b = 0; b < botoes.length; b++) { botoes[b].classList.remove('activa'); }
+        alvo.classList.add('activa');
+        estado[campo] = alvo.getAttribute('data-valor');
+        limparErro();
+        if (versaoB && estado.idx < ordem.length - 1) {
+          var naquele = estado.idx;
+          setTimeout(function () { if (estado.idx === naquele) { $('avancar').click(); } }, 300);
+        }
+      });
+    })(grupos[g]);
+  }
+
+  $('data').addEventListener('input', function () { $('sem-data').checked = false; limparErro(); });
+  $('sem-data').addEventListener('change', limparErro);
+  $('nome1').addEventListener('input', limparErro);
+  $('nome2').addEventListener('input', limparErro);
+
+  $('avancar').addEventListener('click', function () {
+    var p = atual();
+    if (p === 1 && (!$('nome1').value.trim() || !$('nome2').value.trim())) {
+      erro('Escrevam os dois nomes para continuar.');
+      return;
+    }
+    if (p === 2 && !$('data').value && !$('sem-data').checked) {
+      erro('Escolham a data ou marquem «Ainda não temos data».');
+      return;
+    }
+    if (p === 3 && !estado.convidados) { erro('Escolham uma das opções.'); return; }
+    if (p === 4 && !estado.cerimonia) { erro('Escolham uma das opções.'); return; }
+    if (p === 5 && !estado.preocupacao) { erro('Escolham uma das opções.'); return; }
+    if (estado.idx === ordem.length - 1) {
+      mostrarResultado();
+      return;
+    }
+    estado.idx = estado.idx + 1;
+    mostrarPasso();
+  });
+
+  $('voltar').addEventListener('click', function () {
+    estado.idx = Math.max(0, estado.idx - 1);
+    mostrarPasso();
+  });
+
+  $('recomecar').addEventListener('click', function () {
+    estado = { idx: 0, convidados: '', cerimonia: '', preocupacao: '' };
+    $('nome1').value = '';
+    $('nome2').value = '';
+    $('data').value = '';
+    $('sem-data').checked = false;
+    var todas = document.querySelectorAll('.opcao');
+    for (var i = 0; i < todas.length; i++) { todas[i].classList.remove('activa'); }
+    $('resultado').classList.add('escondido');
+    $('perguntas').classList.remove('escondido');
+    mostrarPasso();
+  });
+
+  mostrarPasso();
+
+  // Barra «Desde 29 €» só depois do teste (Claude 12/11)
+  var barra = document.getElementById('barra'), demo = document.getElementById('demo');
+  var precos = document.getElementById('precos');
+  function verBarra() {
+    if (!barra || !demo) { return; }
+    var r = precos ? precos.getBoundingClientRect() : null;
+    var naZonaPreco = r && r.top < window.innerHeight && r.bottom > 0;
+    barra.classList.toggle('visivel', demo.getBoundingClientRect().bottom < 0 && !naZonaPreco);
+  }
+  window.addEventListener('scroll', verBarra, { passive: true });
+  verBarra();
+})();
+</script>
+
+<div aria-label="Consentimento de cookies" class="cookie-banner" hidden="" id="cookie-banner" role="dialog">
+<p>Utilizamos cookies essenciais. Ao continuar, aceitas a nossa <a href="https://wedpal.martaaguiarcosta.com/#privacy">Política de Privacidade</a>.</p>
+<div class="cookie-banner__accoes">
+<button id="cookie-recusar" type="button">Recusar</button>
+<button class="aceitar" id="cookie-aceitar" type="button">Aceitar</button>
+</div>
+</div>
+<script>
+(function () {
+  var CHAVE = 'wedpal_cookie_consent';
+  var aviso = document.getElementById('cookie-banner');
+  var jaRespondeu = null;
+  try { jaRespondeu = localStorage.getItem(CHAVE); } catch (e) { jaRespondeu = 'accepted'; }
+  if (jaRespondeu === null) { aviso.hidden = false; }
+  function responder(valor) {
+    try { localStorage.setItem(CHAVE, valor); } catch (e) {}
+    aviso.hidden = true;
+  }
+  document.getElementById('cookie-aceitar').addEventListener('click', function () { responder('accepted'); });
+  document.getElementById('cookie-recusar').addEventListener('click', function () { responder('declined'); });
+
+  var compras = document.querySelectorAll('a[data-plano]');
+  for (var i = 0; i < compras.length; i++) {
+    compras[i].addEventListener('click', function (ev) {
+      var plano = ev.currentTarget.getAttribute('data-plano');
+      if (window.clarity) { clarity('event', 'checkout_' + plano); }
+      if (window.gtag) {
+        gtag('event', 'checkout_clique', { plano: plano, origem: 'lp-b', currency: 'EUR',
+             value: plano === 'completo' ? (window.wedpalBlackWeek ? 29 : 59) : 29 });
+      }
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+  document.querySelectorAll('.wp-tel').forEach(function (tel) {
+    var imgs = tel.querySelectorAll('.wp-ecra img'), leg = tel.querySelector('.wp-legenda'), i = 0;
+    setInterval(function () {
+      imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on');
+      if (leg) { leg.textContent = imgs[i].getAttribute('data-l'); }
+    }, 2600);
+  });
+})();
+</script>
+<script>
+(function () {
+  function ga(nome, params) { if (window.gtag) { gtag('event', nome, params || {}); } }
+  function px(nome) { if (window.fbq) { fbq('trackCustom', nome); } }
+  function cl(nome) { if (window.clarity) { clarity('event', nome); } }
+
+  // Consentimento do Clarity, com a mesma memória do resto do site
+  function consentir() { if (window.clarity) { clarity('consent'); } }
+  try { if (localStorage.getItem('wedpal_cookie_consent') === 'accepted') { consentir(); } } catch (e) {}
+  var aceitar = document.getElementById('cookie-aceitar');
+  if (aceitar) { aceitar.addEventListener('click', consentir); }
+
+  // Teste do painel: começou, acabou, e carregou no botão do fim
+  var comecou = false;
+  var avancar = document.getElementById('avancar');
+  var resultado = document.getElementById('resultado');
+  if (avancar) {
+    avancar.addEventListener('click', function () {
+      if (!comecou) { comecou = true; px('DemoIniciada'); ga('demo_iniciada'); cl('demo_iniciada'); }
+      setTimeout(function () {
+        if (resultado && !resultado.classList.contains('escondido') && !resultado.getAttribute('data-contado')) {
+          resultado.setAttribute('data-contado', '1');
+          px('DemoConcluida'); ga('demo_concluida'); cl('demo_concluida');
+        }
+      }, 60);
+    });
+  }
+  var ctaFinal = resultado ? resultado.querySelectorAll('a[data-demo-cta]') : [];
+  for (var k = 0; k < ctaFinal.length; k++) {
+    ctaFinal[k].addEventListener('click', function () { px('DemoQueroComprar'); ga('demo_quero_comprar'); cl('demo_quero_comprar'); });
+  }
+
+  // Chegada aos preços
+  var precos = document.getElementById('precos');
+  if (precos && window.IntersectionObserver) {
+    var obs = new IntersectionObserver(function (entradas) {
+      for (var i = 0; i < entradas.length; i++) {
+        if (entradas[i].isIntersecting) {
+          obs.disconnect();
+          px('PrecosAVista'); ga('precos_a_vista'); cl('precos_a_vista');
+          return;
+        }
+      }
+    }, { threshold: 0 });   // 0 e nao 0.3: a seccao dos precos e mais alta do
+                            // que o ecra, por isso nunca chegaria a 30% visivel
+    obs.observe(precos);
+  }
+})();
+</script>
+<!-- Black Week: aviso a quem escolhe o Essencial (pedido da Marta, 18 nov 2026) -->
+<div aria-labelledby="aviso-bw-titulo" aria-modal="true" class="aviso-bw" hidden="" id="aviso-bw" role="dialog">
+<div class="aviso-bw__caixa">
+<button aria-label="Fechar" class="aviso-bw__fechar" id="aviso-bw-fechar" type="button">×</button>
+<p class="aviso-bw__selo">BLACK WEEK</p>
+<h3 class="aviso-bw__titulo" id="aviso-bw-titulo">Esta semana o Completo custa o mesmo</h3>
+<p class="aviso-bw__texto">Até domingo, 29 de novembro, o <em>WedPal</em> Completo custa 29 €, tal como o Essencial. Pelo mesmo preço ficam também com a planta das mesas, o guião do dia com o Modo Dia, o menu e a música para o DJ, os presentes e a galeria de fotografias por QR.</p>
+<a class="btn" href="https://wedpal.martaaguiarcosta.com/#pagamento/completo" id="aviso-bw-completo">Quero o Completo a 29 €</a>
+<a class="aviso-bw__continuar" href="https://wedpal.martaaguiarcosta.com/#pagamento/essencial" id="aviso-bw-essencial">Continuar com o Essencial</a>
+</div>
+</div>
+<script>
+/* Black Week 2026 (Claude, 18/11). Mesmas datas do servidor (BLACK_WEEK em
+   functions/index.js): sabado 21/11 00:00 a domingo 29/11 23:59, hora de
+   Lisboa (= UTC em novembro). Oferta: Completo a 29 EUR em vez de 59 EUR,
+   so em portugues de Portugal. O preco cobrado e decidido no servidor; aqui
+   so se mostra. Ensaio antes do dia 21: ?bw=<codigo> (guardado na sessao do
+   separador, a mesma chave que a app usa); ?bwdia=ultimo mostra o ultimo dia. */
+(function () {
+  var INICIO = Date.UTC(2026, 10, 21, 0, 0, 0);
+  var FIM = Date.UTC(2026, 10, 29, 23, 59, 59);
+  var ULTIMO = Date.UTC(2026, 10, 29, 0, 0, 0);
+  var agora = Date.now();
+  var ensaio = '';
+  var params = new URLSearchParams(window.location.search);
+  try {
+    if (params.get('bw')) { sessionStorage.setItem('wedpal_bw_ensaio', params.get('bw')); }
+    ensaio = sessionStorage.getItem('wedpal_bw_ensaio') || '';
+  } catch (err) {
+    console.warn('[WedPal] Nao foi possivel ler o ensaio da Black Week:', err);
+  }
+  var activa = (agora >= INICIO && agora <= FIM) || (agora < INICIO && !!ensaio);
+  if (!activa) { return; }
+  var ultimo = (agora >= ULTIMO && agora <= FIM) || (agora < INICIO && params.get('bwdia') === 'ultimo');
+  window.wedpalBlackWeek = true;
+
+  function el(id) { return document.getElementById(id); }
+  document.body.classList.add('bw');
+  var faixa = el('faixa-bw');
+  if (ultimo) {
+    el('bw-titulo').textContent = 'ÚLTIMO DIA';
+    el('bw-texto').innerHTML = 'Até à meia-noite, o <em>WedPal</em> Completo custa <b>29 €</b> em vez de 59 €.';
+  }
+  faixa.hidden = false;
+
+  var selo = el('bw-selo');
+  selo.textContent = 'Oferta Black Week';
+  selo.classList.add('selo-bw');
+  el('bw-valor').innerHTML = '<s class="valor-antigo">59 €</s>29 €';
+  el('bw-ate').hidden = false;
+  if (ultimo) { el('bw-ate').textContent = 'Último dia · até à meia-noite'; }
+  el('bw-nota').hidden = false;
+  el('bw-tabela').innerHTML = '<s>59 €</s> 29 €';
+  el('bw-barra-preco').textContent = 'Black Week · Completo a 29 €';
+  el('bw-barra-detalhe').textContent = ultimo ? 'último dia · em vez de 59 €' : 'até domingo, 29/11 · em vez de 59 €';
+  el('bw-faq').textContent = 'Não. Pagam uma vez, 29 € pelo Essencial ou 59 € pelo Completo (29 € na Black Week, até 29 de novembro), e não há renovação automática nem surpresas.';
+
+  // Quem carrega em «Quero o Essencial» vê primeiro que o Completo custa o
+  // mesmo nesta semana, e escolhe. Fecha com o X, Esc ou clicando fora.
+  var aviso = el('aviso-bw');
+  function fecharAviso() { aviso.hidden = true; }
+  document.querySelectorAll('a[data-plano="essencial"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      aviso.hidden = false;
+      el('aviso-bw-completo').focus();
+      if (window.gtag) { gtag('event', 'blackweek_aviso_essencial', { origem: 'lp-b' }); }
+    });
+  });
+  el('aviso-bw-fechar').addEventListener('click', fecharAviso);
+  aviso.addEventListener('click', function (ev) { if (ev.target === aviso) { fecharAviso(); } });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !aviso.hidden) { fecharAviso(); } });
+  el('aviso-bw-completo').addEventListener('click', function () {
+    if (window.gtag) { gtag('event', 'blackweek_aviso_escolheu', { plano: 'completo' }); }
+  });
+  el('aviso-bw-essencial').addEventListener('click', function () {
+    if (window.gtag) { gtag('event', 'blackweek_aviso_escolheu', { plano: 'essencial' }); }
+  });
+
+  var contagem = el('bw-contagem');
+  function actualizar() {
+    var ms = Math.max(0, FIM - Date.now());
+    var d = Math.floor(ms / 86400000); ms -= d * 86400000;
+    var h = Math.floor(ms / 3600000); ms -= h * 3600000;
+    var m = Math.floor(ms / 60000);
+    contagem.textContent = 'Termina em ' + (d > 0 ? d + 'd ' : '') + h + 'h ' + m + 'm';
+  }
+  actualizar();
+  setInterval(actualizar, 30000);
+  el('bw-botao').addEventListener('click', function () {
+    if (window.gtag) { gtag('event', 'blackweek_faixa_clique', { origem: 'lp-b' }); }
+  });
+})();
+</script>
+<script>
+/* Desconto para convidados (Claude, 25/11/2026): mostra a faixa a quem traz
+   promo=CONVIDADO10 (guardado em wedpal_utm pelo script do topo). O cupao e
+   aplicado no pagamento pelo createCheckoutSession. Na Black Week o cupao nao
+   se soma aos 29 EUR do Completo (decisao da Marta), por isso a faixa diz-o.
+   Fica no fim da pagina para ja saber se a Black Week esta activa. */
+(function () {
+  try {
+    var utm = JSON.parse(localStorage.getItem('wedpal_utm') || '{}');
+    if (String(utm.promo || '').trim().toUpperCase() !== 'CONVIDADO10') { return; }
+    var faixa = document.getElementById('faixa-convidado');
+    if (!faixa) { return; }
+    /* 25 nov 2026: o desconto de convidado passou a ser so no Completo
+       (decisao da Marta). Na Black Week o Completo ja esta a 29 EUR, que e
+       melhor do que os 10%, e a faixa di-lo. */
+    var botao = ' <a href="#precos" style="color:#4D6B5A;font-weight:600;white-space:nowrap;">Ver o Completo</a>';
+    faixa.innerHTML = window.wedpalBlackWeek
+      ? 'Vieste do casamento de alguém? Esta semana o <em>WedPal</em> Completo está a <b>29 €</b> em vez de 59 €, ainda melhor do que o desconto de convidado.' + botao
+      : 'Vieste do casamento de alguém? Como convidado, tens <b>10% de desconto</b> no <em>WedPal</em> Completo, aplicado sozinho no pagamento.' + botao;
+    faixa.hidden = false;
+    // No cartao do Completo, o preco para convidados por baixo dos 59 EUR.
+    var linha = document.getElementById('preco-convidado');
+    if (linha && !window.wedpalBlackWeek) { linha.hidden = false; }
+  } catch (err) {
+    console.error('[WedPal] Erro ao mostrar o desconto para convidados:', err);
+  }
+})();
+</script>
+
+<script>
+/* Origem e lingua ate ao checkout (28 nov 2026).
+   A pagina vive num endereco diferente da app, por isso a memoria do browser
+   (wedpal_utm) ja nao passa sozinha para o pagamento. Ao carregar num link
+   para a app (pagamento, entrar, termos), junta-se ao link a lingua (lang=pt)
+   e a origem guardada (utm, src, bonus, promo, fbclid). Os parametros vao ANTES
+   do #, que e onde a app os le. Formato final:
+   https://wedpal.martaaguiarcosta.com/?lang=pt&utm_source=...#pagamento/completo
+   Funciona tambem para links criados depois de a pagina abrir. */
+(function () {
+  var APP = 'https://wedpal.martaaguiarcosta.com';
+  function parametros() {
+    var p = new URLSearchParams();
+    p.set('lang', 'pt');
+    try {
+      var guardado = JSON.parse(localStorage.getItem('wedpal_utm') || '{}');
+      Object.keys(guardado).forEach(function (k) {
+        if (k !== 'capturadoEm' && guardado[k]) p.set(k, guardado[k]);
+      });
+    } catch (err) {
+      console.error('[WedPal] Sem origem guardada:', err);
+    }
+    // O que vem no endereco desta visita ganha ao que estava guardado.
+    new URLSearchParams(window.location.search).forEach(function (v, k) {
+      if (['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'src', 'bonus', 'promo', 'fbclid'].indexOf(k) !== -1 && v) p.set(k, v);
+    });
+    return p.toString();
+  }
+  function completar(a) {
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf(APP + '/#') !== 0) return;
+    a.setAttribute('href', APP + '/?' + parametros() + href.slice(APP.length + 1));
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (a) completar(a);
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href^="' + APP + '/#"]').forEach(completar);
+  });
+})();
+</script>
+<script>
+/* Video da Marta (Claude, 30/11/2026).
+   - Fica numa seccao so dele, logo debaixo do topo, e ve-se todo, sem pedir email.
+   - Quando aparece no ecra, mexe sozinho sem som, em repeticao nos primeiros
+     MONTRA segundos (as legendas estao no video). «Ver com som» recomeca do
+     inicio com som.
+   - Com som, se a pessoa descer a pagina, o video fica pequeno no canto (com x).
+   - Os precos vem logo a seguir ao video (a Marta acaba a aconselhar o Completo).
+   - Medicao: video_play / video_progresso (GA) e VideoPlay / Video25..95 (Pixel).
+     Sem som (3/12/2026): video_montra (viu 3 s) e video_montra_fim (viu os 39 s),
+     no GA, no Pixel (VideoMontra) e no Clarity; ver_com_som no Clarity. */
+(function () {
+  var MONTRA = 39;
+  function ga(nome, params) { if (window.gtag) { gtag('event', nome, params || {}); } }
+  function px(nome, dados) { if (window.fbq) { fbq('trackCustom', nome, dados || {}); } }
+  function cl(nome) { if (window.clarity) { clarity('event', nome); } }
+
+  var caixa = document.getElementById('pv-video');
+  var v = document.getElementById('pv-v');
+  var viu = {}, mudo = true;
+  var poupar = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+
+  function montra(ver) {
+    if (!mudo || poupar) { return; }
+    if (ver && v.paused) {
+      window.pvCarregar().then(function () {
+        var arranque = v.play();
+        if (arranque && arranque.catch) { arranque.catch(function () { /* o telemovel nao deixou: fica a capa com o botao */ }); }
+      });
+    } else if (!ver && !v.paused) { v.pause(); }
+  }
+  function comecar() {
+    if (mudo) { cl('ver_com_som'); mudo = false; v.muted = false; v.currentTime = 0; caixa.classList.remove('mudo'); }
+    caixa.classList.add('comecou');
+    v.controls = true;
+    window.pvQuerTocar = true;
+    window.pvCarregar().then(function () {
+      var p = v.play();
+      if (p && p.catch) { p.catch(function (err) { console.error('[WedPal] O video nao arrancou:', err); }); }
+    });
+  }
+  document.getElementById('pv-play').addEventListener('click', comecar);
+
+  // ---- video pequeno no canto quando se desce a pagina ----
+  var lugar = caixa.parentNode, fechado = false, visivel = true;
+  function flutuar() { caixa.classList.toggle('flutua', !visivel && !mudo && !fechado && !v.paused); }
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; montra(visivel); flutuar(); }, { threshold: 0.35 }).observe(lugar);
+  }
+  v.addEventListener('pause', flutuar);
+  document.getElementById('pv-fechar').addEventListener('click', function () { fechado = true; v.pause(); caixa.classList.remove('flutua'); });
+
+  v.addEventListener('play', function () {
+    flutuar();
+    if (mudo) { return; }
+    if (!viu.play) { viu.play = 1; ga('video_play'); px('VideoPlay'); }
+  });
+  v.addEventListener('timeupdate', function () {
+    if (mudo) {
+      if (!viu.montra && v.currentTime >= 3) { viu.montra = 1; ga('video_montra'); px('VideoMontra'); cl('video_montra'); }
+      if (v.currentTime >= MONTRA - 0.3) {
+        if (!viu.montraFim) { viu.montraFim = 1; ga('video_montra_fim'); cl('video_montra_fim'); }
+        v.currentTime = 0;
+      }
+      return;
+    }
+    var d = v.duration || 0;
+    if (!d) { return; }
+    [25, 50, 75, 95].forEach(function (p) {
+      if (v.currentTime / d * 100 >= p && !viu[p]) { viu[p] = 1; ga('video_progresso', { percentagem: p }); px('Video' + p); }
+    });
+  });
+  v.addEventListener('ended', function () { fechado = true; caixa.classList.remove('flutua'); });
+  v.addEventListener('error', function () { console.error('[WedPal] O video nao carregou:', v.error); });
+})();
+</script>
+<script>
+/* Teste A/B, versao B: o video e os precos aparecem quando a demonstracao acaba
+   (ou com «Preferem ver ja os precos?» e os botoes que levam aos precos). */
+(function () {
+  if (window.clarity) { clarity('set', 'versao', window.WEDPAL_VERSAO || 'a'); }
+  if (window.WEDPAL_VERSAO !== 'b') { return; }
+  var html = document.documentElement;
+  function abrir() { html.classList.add('demo-feita'); }
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest) { return; }
+    var c = ev.target.closest('.cta-baixo a');
+    if (c && html.classList.contains('demo-feita')) {
+      ev.preventDefault();
+      document.getElementById('precos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (ev.target.closest('a[href="#precos"], a[href="#video"]')) { abrir(); }
+  }, true);
+  var res = document.getElementById('resultado');
+  new MutationObserver(function () {
+    if (!res.classList.contains('escondido')) {
+      abrir();
+      document.getElementById('demo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }).observe(res, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>
