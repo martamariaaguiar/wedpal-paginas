@@ -313,11 +313,14 @@
   .convites { background: var(--linen); }
   .convites .wrap { display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: clamp(32px, 5vw, 56px); align-items: center; }
   .convites-texto { flex: 1 1 400px; min-width: 0; }
-  .convites-imagem { flex: 0 1 300px; min-width: 0; margin: 0 auto; }
-  .convites-imagem img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linen-dark); display: block; }
-  .convites-ecra-falta { aspect-ratio: 9 / 17; border: 2px dashed var(--sage); border-radius: 28px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--sage-deep); font-size: 15px; background: var(--sage-pale); }
+  .convites-imagem { flex: 0 1 430px; min-width: 0; margin: 0 auto; display: flex; gap: 18px; align-items: flex-start; }
+  .convites-imagem figure { margin: 0; flex: 1 1 0; min-width: 0; }
+  .convites-imagem figure + figure { margin-top: 36px; }
+  .convites-imagem img { width: 100%; height: auto; display: block; border-radius: 26px; border: 7px solid #26231F; box-shadow: 0 14px 34px rgba(60, 45, 30, 0.16); }
+  .convites-imagem figcaption { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: var(--brown-heading); line-height: 1.35; }
+  .convites-imagem figcaption span { display: block; font-weight: 400; color: var(--brown-muted); }
   .convites .ver-precos { margin: 26px 0 0; }
-  @media (max-width: 700px) { .convites-imagem { flex-basis: 62%; } }
+  @media (max-width: 700px) { .convites-imagem { flex-basis: 100%; gap: 14px; } .convites-imagem img { border-width: 5px; border-radius: 20px; } }
   .lista-limpa { margin: 0; padding: 0; list-style: none; font-size: 16px; }
   .lista-limpa li { display: flex; gap: 12px; margin-bottom: 14px; }
   .lista-limpa li:last-child { margin-bottom: 0; }
@@ -915,7 +918,7 @@
 <p class="para">Para organizar o casamento e para o próprio dia</p>
 <ul class="lista">
 <li class="mais">Tudo o que está no Essencial, mais:</li>
-<li><span aria-hidden="true" class="check">✓</span>Convites digitais: 6 modelos, com as vossas cores e letra</li>
+<li><span aria-hidden="true" class="check">✓</span>Convites digitais com confirmação, em 6 modelos</li>
 <li><span aria-hidden="true" class="check">✓</span>Mesas e lugares, a planta da sala</li>
 <li><span aria-hidden="true" class="check">✓</span>Guião do dia, hora a hora, com o Modo Dia</li>
 <li><span aria-hidden="true" class="check">✓</span>Menu e música para o DJ</li>
@@ -961,7 +964,7 @@
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 </tr>
 <tr>
-<td><span class="modulo-nome">Save the date digital</span><span class="modulo-desc">Anunciam a data a toda a gente com um link, muito antes do convite.</span></td>
+<td><span class="modulo-nome">Save the date digital</span><span class="modulo-desc">Anunciam a data a toda a gente com um link, muito antes do convite, no mesmo modelo.</span></td>
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 </tr>
@@ -991,7 +994,7 @@
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 </tr>
 <tr>
-<td><span class="modulo-nome">Convites digitais</span><span class="modulo-desc">Seis modelos, com as vossas cores e letra. O convidado abre o convite, confirma, e a resposta entra sozinha na vossa lista.</span></td>
+<td><span class="modulo-nome">Convites digitais</span><span class="modulo-desc">Seis modelos, na vossa cor. O convidado abre o convite, confirma, e a resposta entra sozinha na vossa lista.</span></td>
 <td class="sim"><span aria-label="Incluído" role="img">✓</span></td>
 <td class="nao"><span aria-label="Não incluído" role="img">·</span></td>
 </tr>
@@ -1136,22 +1139,22 @@
 if (window.WEDPAL_VERSAO === 'b') { (function () { var d = document.getElementById('demo'), v = document.getElementById('video'); if (d && v) { v.parentNode.insertBefore(d, v); } })(); }
 </script>
 <!-- Para os convidados -->
-<!-- Convites digitais (rascunho 10/12/2026). ANTES DE PUBLICAR: trocar o bloco convites-ecra-falta pela imagem real
-     <img alt="Convite digital do WedPal aberto no telemóvel de um convidado" src="/img/convites/convite-pt.webp"/> -->
+<!-- Convites digitais (10/12/2026). Ecrãs recortados do vídeo da Marta de 10/12 (casamento de exemplo Carolina e Tiago). -->
 <section class="convites seccao" id="convites">
 <div class="wrap">
 <div class="convites-texto">
 <p class="rotulo">Novo · Convites digitais</p>
 <h2>O vosso convite, no telemóvel de cada convidado</h2>
-<p style="margin: 0 0 24px">Escolhem um de seis modelos e mudam as cores e a letra. Cada convidado recebe o seu link, abre o convite e confirma logo ali. A resposta entra sozinha na vossa lista, sem andarem a perguntar um a um «então, vens?».</p>
+<p style="margin: 0 0 24px">Escolhem um de seis modelos e a cor. Cada convidado recebe o seu link, abre o envelope, vê os locais com mapa e o programa do dia, e confirma logo ali. A resposta entra sozinha na vossa lista, sem andarem a perguntar um a um «então, vens?».</p>
 <ul class="lista-limpa">
-<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Save the date.</strong> Anunciam a data muito antes do convite. Está nas duas versões.</span></li>
-<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Convite com confirmação.</strong> Seis modelos, com as vossas cores e letra. Está no Completo.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Save the date.</strong> Anunciam a data muito antes do convite, no mesmo modelo. Está nas duas versões.</span></li>
+<li><span aria-hidden="true" class="check">✓</span><span><strong style="color: var(--brown-heading)">Convite com confirmação.</strong> Seis modelos, envelope a abrir, locais com mapa e o programa do dia. Está no Completo.</span></li>
 </ul>
 <p class="ver-precos"><a class="btn-linha" href="#precos">Ver os preços</a></p>
 </div>
 <div class="convites-imagem">
-<div class="convites-ecra-falta">Aqui entra o ecrã real de um convite aberto no telemóvel (a Marta envia)</div>
+<figure><img alt="Save the date do WedPal no telemóvel: Carolina e Tiago, sábado, 12 de junho de 2027, Sintra" height="756" loading="lazy" src="/img/convites/save-the-date-pt.webp" width="348"/><figcaption>Save the date<span>Nas duas versões</span></figcaption></figure>
+<figure><img alt="Convite do WedPal com a confirmação de presença: Contamos contigo? Vou! Não vou poder" height="780" loading="lazy" src="/img/convites/convite-confirmar-pt.webp" width="366"/><figcaption>Convite com confirmação<span>No Completo</span></figcaption></figure>
 </div>
 </div>
 </section>
