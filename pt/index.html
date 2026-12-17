@@ -699,23 +699,22 @@
 })();
 </script>
 <script>
-/* Teste A/B (4/12/2026): metade das pessoas ve a pagina de sempre (A) e metade a versao B,
-   em que a demonstracao vem logo a seguir ao topo e o video da Marta e os precos so
-   aparecem quando a demonstracao acaba. Cada browser fica sempre com a mesma versao
-   (localStorage wedpal_versao). ?versao=a ou ?versao=b escolhe a versao nesse browser.
-   A versao fica no endereco (versao=a / versao=b) para o Google Analytics e o Clarity. */
+/* Teste A/B (4/12 a 17/12/2026): ganhou a versao B (demonstracao logo a seguir ao topo;
+   video da Marta e precos so quando a demonstracao acaba). Decisao do Francisco a 17/12/2026:
+   «até final do ano fica a B». Agora toda a gente ve a B, tambem quem antes calhou na A.
+   ?versao=a mostra a A so nessa visita (para comparar), sem a guardar.
+   A versao continua no endereco (versao=b) para o Google Analytics e o Clarity. */
 (function () {
-  var v = null;
+  var v = 'b';
   try {
     var p = new URLSearchParams(location.search), q = (p.get('versao') || '').toLowerCase();
-    if (q === 'a' || q === 'b') { localStorage.setItem('wedpal_versao', q); }
-    v = localStorage.getItem('wedpal_versao');
-    if (v !== 'a' && v !== 'b') { v = Math.random() < 0.5 ? 'a' : 'b'; localStorage.setItem('wedpal_versao', v); }
+    if (q === 'a') { v = 'a'; }
+    localStorage.setItem('wedpal_versao', 'b');
     if (p.get('versao') !== v && window.history.replaceState) {
       p.set('versao', v);
       history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
     }
-  } catch (err) { v = v || 'a'; }
+  } catch (err) { v = 'b'; }
   window.WEDPAL_VERSAO = v;
   document.documentElement.classList.add('versao-' + v);
 })();
